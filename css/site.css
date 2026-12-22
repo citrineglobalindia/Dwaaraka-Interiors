@@ -155,3 +155,5 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .greview.slim .gscore{flex-direction:row;border:0;padding:0;gap:10px;width:auto}.greview.slim .gscore b{font-size:30px}
 .greview.slim .gtxt{display:none}.greview.slim .cta{background:none;box-shadow:none;padding:0;color:var(--amber);font-weight:600}
 .grev-h a:not([href]){cursor:default}.grev-h a:not([href]):hover{color:var(--cream)}
+
+.foot .credit{width:100%;text-align:center;padding-top:16px;margin-top:6px;border-top:1px solid rgba(246,239,228,.12);font-size:13px;opacity:.75}.foot .credit a{color:var(--amber);opacity:1;text-decoration:none}.foot .credit a:hover{text-decoration:underline}

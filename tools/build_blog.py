@@ -49,7 +49,7 @@ HEAD = lambda title, desc, url, img, extra="": f'''<!DOCTYPE html>
 <nav><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="index.html" class="on">Blog</a></nav>
 <a class="cta" href="../index.html#contact">Free Consultation →</a></header>
 '''
-FOOT = '''<footer class="bfoot"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><p>Interiors that reflect your lifestyle. Bengaluru.</p><a href="../index.html#contact">Get in touch →</a></footer>
+FOOT = '''<footer class="bfoot"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><p>Interiors that reflect your lifestyle. Bengaluru.</p><a href="../index.html#contact">Get in touch →</a><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
 <script src="../js/blog.js"></script></body></html>'''
 
 def card(p, pre="", cls="pcard"):
