@@ -36,7 +36,7 @@ main>.sec:first-child{{min-height:62vh}}.svc-hero{{padding-top:clamp(56px,9vh,96
 </main>
 {foot}
 {lightbox if lb else ""}
-<script src="js/vendor/lenis.min.js"></script><script src="js/config.js"></script>{'<script src="js/projects.js"></script>' if lb else ''}
+<script src="js/vendor/lenis.min.js"></script><script src="js/config.js"></script>{'<script src="js/projects.js"></script>' if lb else ''}{'<script src="js/reviews.js"></script>' if sid=='testimonials' else ''}
 <script src="js/smooth.js"></script><script src="js/site.js"></script><script src="js/contact.js"></script><script src="js/nav.js"></script><script src="js/lead.js"></script></body></html>
 '''
     open(os.path.join(ROOT, f"{sid}.html"), "w").write(page)
