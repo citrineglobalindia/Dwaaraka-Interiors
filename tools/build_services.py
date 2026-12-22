@@ -54,6 +54,10 @@ foot = up(contact[contact.index('<footer class="bfoot">'):contact.index("</foote
 band = up(home[home.rfind("<section", 0, home.index('id="contact"')):home.index("</section>", home.index('id="contact"')) + 10])
 STEPS = [("Consultation", "We visit, measure and understand how you use the space."), ("3D design", "You see the design in 3D and refine it with us."),
          ("Execution", "Our team builds and installs to the approved design."), ("Handover", "A finished, cleaned space, ready to use.")]
+SI = ['<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 3l8 4.200v9.600L12 21l-8-4.200V7.200z"/><path d="M4 7.200l8 4.3 8-4.300M12 11.500V21"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M14 6l4 4-9.5 9.500H4.500v-4z"/><path d="M12.5 7.500l4 4M15 4l5 5"/></svg>',
+      '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.500M16 7l3 3M14 9l2 2"/></svg>']
 for i, (slug, title, ic, tag, intro, inc, imgs) in enumerate(S):
     rel = [S[(i + k) % len(S)] for k in (1, 2, 3)]
     page = f'''<!DOCTYPE html>
@@ -80,8 +84,10 @@ for i, (slug, title, ic, tag, intro, inc, imgs) in enumerate(S):
     </div>
     <div class="eyebrow reveal sp-gap">From our projects</div>
     <div class="sp-gal stagger">{"".join(f'<figure class="reveal"><img loading="lazy" src="../assets/projects/{g}.webp" alt="{e(title)}: design view {n+1}"></figure>' for n, g in enumerate(imgs))}</div>
-    <div class="eyebrow reveal sp-gap">How it works</div>
-    <ol class="sp-steps stagger">{"".join(f'<li class="reveal"><i>0{n+1}</i><b>{t}</b><span>{d}</span></li>' for n, (t, d) in enumerate(STEPS))}</ol>
+    <div class="sp-how reveal">
+      <div class="sp-how-h"><div class="eyebrow">How it works</div><h2>Four steps to your <em>finished space</em></h2></div>
+      <ol class="sp-flow stagger">{"".join(f'<li class="reveal"><span class="sp-n">{n+1}</span><span class="sp-fi">{SI[n]}</span><b>{t}</b><span class="sp-fd">{d}</span></li>' for n, (t, d) in enumerate(STEPS))}</ol>
+    </div>
     <div class="eyebrow reveal sp-gap">More services</div>
     <div class="scards sp-rel stagger">{"".join(up(card(r, r[1])) for r in rel)}</div>
   </div>
