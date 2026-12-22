@@ -98,7 +98,7 @@
   window.DW_CMS_READY=Promise.all([load(),dom]).then(function(a){var c=walk(a[0]||{});window.DW_CONTENT=c;
     try{
       if(c.config)window.DW_CONFIG=Object.assign({},window.DW_CONFIG||{},c.config);
-      if(Array.isArray(c.projects))window.DW_PROJECTS=c.projects;
+      if(Array.isArray(c.projects))window.DW_PROJECTS=c.projects.filter(function(p){return !p.hidden});
       var mode=c.reviewMode||'google',gr=(Array.isArray(c.reviews)?c.reviews:(window.DW_REVIEWS||[])).filter(function(r){return !r.hidden});
       var own=(c.customReviews||[]).filter(function(r){return !r.hidden&&r.name&&r.text}).map(function(r){return {name:r.name,info:r.location||'',rating:r.rating||5,when:'',text:r.text,photo:r.photo||'',url:'',own:true}});
       window.DW_REVIEW_MODE=mode;window.DW_REVIEWS=mode==='custom'?own:mode==='both'?own.concat(gr):gr;
