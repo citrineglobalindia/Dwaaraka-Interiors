@@ -8,7 +8,14 @@
   if(be&&C.email){be.textContent=C.email;be.href='mailto:'+C.email;be.hidden=false}
   // enquiry form: opens WhatsApp (or email) with the details filled in. Nothing is sent from this page by itself.
   const f=$('#enquiry'),note=$('#form-note');if(!f)return;
+  // project type: choose one or more
+  const msb=$('#ms-btn'),msp=$('#ms-panel'),msv=$('#f-need');
+  if(msb){const boxes=[...msp.querySelectorAll('input')],openP=o=>{msp.hidden=!o;msb.setAttribute('aria-expanded',o)};
+    const sync=()=>{const v=boxes.filter(b=>b.checked).map(b=>b.value);msv.value=v.join(', ');msb.textContent=v.length?(v.length>2?v.length+' selected':v.join(', ')):'Select project type';msb.title=v.join(', ');if(v.length&&note.textContent.indexOf('project type')>-1)note.textContent=''};
+    msb.addEventListener('click',()=>openP(msp.hidden));boxes.forEach(b=>b.addEventListener('change',sync));
+    document.addEventListener('click',e=>{if(!e.target.closest('.fld.ms'))openP(false)});addEventListener('keydown',e=>{if(e.key==='Escape')openP(false)})}
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+    if(!d.need){note.textContent='Please select at least one project type.';return}
     const msg=`Enquiry from the website\nName: ${d.name}\nPhone: +91 ${d.phone}\nEmail: ${d.email||'-'}\nProject type: ${d.need}\nLocation: ${d.location||'-'}\nBudget: ${d.budget||'-'}\n\n${d.message||''}`;
     if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
     else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
