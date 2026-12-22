@@ -6,7 +6,7 @@ SITE_URL is used for the link previews shown on WhatsApp, Facebook, LinkedIn and
 change it when the site moves to its own domain and run this again."""
 import json, re, os, html
 from PIL import Image
-SITE_URL = "https://dwaaraka-interiors-citrineglobals-projects.vercel.app"
+SITE_URL = "https://dwaaraka-interiors.vercel.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATE, DATE_H, DATE_S = "2026-12-22", "December 2026", "Dec 22, 2026"
 posts = json.load(open(os.path.join(ROOT, "tools/posts.json")))
@@ -137,6 +137,6 @@ block = ('<div class="blog-grid stagger">\n' + "".join(
     for p in posts[:3]) + '  </div>\n  <div class="blog-all reveal"><a class="btn-line" href="blog/index.html">View all articles →</a></div>\n')
 home = re.sub(r"<!--BLOG-HOME-->.*?<!--/BLOG-HOME-->", lambda m: "<!--BLOG-HOME-->" + block + "<!--/BLOG-HOME-->", home, flags=re.S)
 open(os.path.join(ROOT, "index.html"), "w").write(home)
-sm = "\n".join(f"  <url><loc>{u}</loc></url>" for u in [SITE_URL + "/"] + [SITE_URL + "/" + x + ".html" for x in ("about", "services", "projects", "testimonials", "contact")] + [SITE_URL + "/blog/"] + [f"{SITE_URL}/blog/{p['slug']}.html" for p in posts])
+sm = "\n".join(f"  <url><loc>{u}</loc></url>" for u in [SITE_URL + "/"] + [SITE_URL + "/" + x + ".html" for x in ("about", "services", "projects", "testimonials", "contact")] + [SITE_URL + "/services/" + f for f in sorted(os.listdir(os.path.join(ROOT, "services")))] + [SITE_URL + "/blog/"] + [f"{SITE_URL}/blog/{p['slug']}.html" for p in posts])
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 print("built", len(posts), "posts")
