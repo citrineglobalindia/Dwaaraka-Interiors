@@ -52,7 +52,22 @@
   const ts=$('#testimonials');
   if(T.length){const q=$('#quotes');T.forEach(t=>{q.appendChild(el('figure','quote reveal in',`<p>“${esc(t.quote)}”</p><b>${esc(t.name)}</b><span>${esc(t.detail||'')}</span>`))})}
   else $('#quotes-wrap').hidden=true;
-  if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl}else $('#greview').hidden=true;
+  if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl;
+    const starSvg='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg>';
+    const stars=n=>{const p=Math.max(0,Math.min(100,n/5*100));return `<span class="st"><span class="st-b">${starSvg.repeat(5)}</span><span class="st-f" style="width:${p}%">${starSvg.repeat(5)}</span></span>`};
+    const summary=(r,n,live)=>{if(!r){$('.gscore').hidden=true;return}$('#g-rating').textContent=Number(r).toFixed(1);$('#g-stars').innerHTML=stars(r);$('#g-stars').setAttribute('aria-label',Number(r).toFixed(1)+' out of 5 stars');
+      $('#g-count').textContent=n?n+' Google reviews':'';if(!live&&C.googleAsOf)$('#g-note').textContent+=' Rating as of '+C.googleAsOf+'.'};
+    summary(C.googleRating,C.googleReviewCount,false);
+    // live reviews through api/reviews.js (needs a Google API key set in Vercel); without it only the rating summary shows
+    fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.reviews)return;
+      $('#g-note').textContent='Reviews from homeowners and businesses we have worked with, on our Google listing.';summary(d.rating,d.count,true);
+      if(d.url)$('#greview-link').href=d.url;
+      const good=d.reviews.filter(v=>v.rating>=4);if(!good.length)return;const box=$('#greviews');
+      good.forEach(v=>{const long=v.text.length>300;const f=el('figure','grev');
+        f.innerHTML=`<div class="grev-h">${v.photo?`<img src="${esc(v.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="av">${esc(v.author.charAt(0))}</span>`}<div><a href="${esc(v.authorUrl||d.url||C.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(v.author)}</a><small>${esc(v.when)}</small></div></div><span class="stars" role="img" aria-label="${v.rating} out of 5 stars">${stars(v.rating)}</span><p${long?' class="clamp"':''}>${esc(v.text)}</p>${long?'<button type="button" class="more-b">Read more</button>':''}`;
+        const mb=f.querySelector('.more-b');if(mb)mb.addEventListener('click',()=>{f.querySelector('p').classList.remove('clamp');mb.remove()});box.appendChild(f)});
+      box.hidden=false;$('#gattr').hidden=false}).catch(()=>{});
+  }else $('#greview').hidden=true;
   if(!T.length&&!C.googleReviewsUrl){ts.hidden=true;document.querySelectorAll('a[href="#testimonials"]').forEach(a=>a.hidden=true)}
 
   // contact details
