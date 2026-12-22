@@ -1,8 +1,9 @@
 // Contact page: studio details and the enquiry form.
-(function(){
+(window.DW_CMS_READY||Promise.resolve()).then(function(){
   const C=window.DW_CONFIG||{},$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const set=(id,val,href)=>{const d=$(id);if(!d)return;if(!val){d.closest('dl>div').hidden=true;return}d.innerHTML=href?`<a href="${href}"${/^https?:/.test(href)?' target="_blank" rel="noopener"':''}>${esc(val)}</a>`:esc(val)};
   set('#c-phone',C.phone,C.phone?'tel:'+C.phone.replace(/\s/g,''):'');set('#c-email',C.email,C.email?'mailto:'+C.email:'');set('#c-addr',C.address,C.mapsUrl||'');
+  const ma=$('#map-addr');if(ma)ma.textContent=C.address||'';
   const bp=$('#band-phone'),be=$('#band-email');
   if(bp&&C.phone){bp.textContent='Call '+C.phone;bp.href='tel:'+C.phone.replace(/\s/g,'');bp.hidden=false}
   if(be&&C.email){be.textContent=C.email;be.href='mailto:'+C.email;be.hidden=false}
@@ -16,8 +17,9 @@
     document.addEventListener('click',e=>{if(!e.target.closest('.fld.ms'))openP(false)});addEventListener('keydown',e=>{if(e.key==='Escape')openP(false)})}
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
     if(!d.need){note.textContent='Please select at least one project type.';return}
+    if(window.DWSaveLead)DWSaveLead({form:'Contact form',name:d.name,phone:'+91 '+d.phone,email:d.email,need:d.need,location:d.location,budget:d.budget,message:d.message});
     const msg=`Enquiry from the website\nName: ${d.name}\nPhone: +91 ${d.phone}\nEmail: ${d.email||'-'}\nProject type: ${d.need}\nLocation: ${d.location||'-'}\nBudget: ${d.budget||'-'}\n\n${d.message||''}`;
     if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
     else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
     else note.textContent='The enquiry form is not connected yet.'});
-})();
+});

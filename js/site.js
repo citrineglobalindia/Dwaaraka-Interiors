@@ -1,5 +1,5 @@
 // Sections below the header: reveal on scroll, project galleries, testimonials, contact form.
-(function(){
+(window.DW_CMS_READY||Promise.resolve()).then(function(){
   const C=window.DW_CONFIG||{},P=window.DW_PROJECTS||[],T=window.DW_TESTIMONIALS||[];
   const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
   const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -82,4 +82,4 @@
   }
   if(!T.length&&!C.googleReviewsUrl)document.querySelectorAll('a[href$="testimonials.html"]').forEach(a=>a.hidden=true);
 
-})();
+});

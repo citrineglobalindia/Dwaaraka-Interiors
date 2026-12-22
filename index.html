@@ -14,6 +14,7 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="css/site.css">
+<script src="js/cms.js"></script>
 </head>
 <body>
 
@@ -71,9 +72,9 @@ a{color:inherit;text-decoration:none}
   <div class="stage">
     <canvas id="cv"></canvas>
     <div class="head" id="head">
-      <div class="kicker">INTERIORS THAT REFLECT</div>
-      <h1>Your <em>Lifestyle</em></h1>
-      <a class="cta" href="contact.html">Get a Free Consultation →</a>
+      <div class="kicker" data-cms="home.hero.kicker">INTERIORS THAT REFLECT</div>
+      <h1 data-cms-html="home.hero.title">Your <em>Lifestyle</em></h1>
+      <a class="cta" data-cms="home.hero.cta" href="contact.html">Get a Free Consultation →</a>
     </div>
     <div class="svc" id="svc">
       <div><svg viewBox="0 0 48 36"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg>Home Interiors</div>
@@ -94,34 +95,34 @@ a{color:inherit;text-decoration:none}
   <div class="about">
     <div class="reveal">
       <div class="eyebrow">About us</div>
-      <h2>Interiors you can <em>see</em> before they are built</h2>
-      <p class="lead">Dwaaraka Interiors is a Bengaluru studio that designs and builds complete home interiors. Every project starts with a 3D design presentation of each room, so you approve the layout, materials and lighting before any work begins on site.</p>
+      <h2 data-cms-html="home.about.title">Interiors you can <em>see</em> before they are built</h2>
+      <p data-cms="home.about.text" class="lead">Dwaaraka Interiors is a Bengaluru studio that designs and builds complete home interiors. Every project starts with a 3D design presentation of each room, so you approve the layout, materials and lighting before any work begins on site.</p>
     </div>
     <div class="about-img reveal clip"><img data-par="0.10" loading="lazy" src="assets/projects/p4/01.webp" alt="Living room designed by Dwaaraka Interiors"></div>
   </div>
   <div class="steps stagger">
-    <div class="step reveal"><b>Consultation</b><span>We visit, measure and understand how your family uses each room.</span></div>
-    <div class="step reveal"><b>3D design</b><span>You receive room-by-room 3D views and refine them with us.</span></div>
-    <div class="step reveal"><b>Execution</b><span>Our team builds and installs to the approved design.</span></div>
-    <div class="step reveal"><b>Handover</b><span>A finished, cleaned home, ready to move into.</span></div>
+    <div class="step reveal"><b data-cms="home.about.s1t">Consultation</b><span data-cms="home.about.s1d">We visit, measure and understand how your family uses each room.</span></div>
+    <div class="step reveal"><b data-cms="home.about.s2t">3D design</b><span data-cms="home.about.s2d">You receive room-by-room 3D views and refine them with us.</span></div>
+    <div class="step reveal"><b data-cms="home.about.s3t">Execution</b><span data-cms="home.about.s3d">Our team builds and installs to the approved design.</span></div>
+    <div class="step reveal"><b data-cms="home.about.s4t">Handover</b><span data-cms="home.about.s4d">A finished, cleaned home, ready to move into.</span></div>
   </div>
 </div></section>
 
 <section class="svc-sec" id="services">
   <div class="svc-hero"><img src="assets/projects/p6/01.webp" alt="Living room with wood panelling and TV wall" loading="lazy" data-par="0.05"><div class="wrap">
     <div class="eyebrow reveal">Services</div>
-    <h2 class="reveal">What We <em>Do</em></h2>
-    <p class="lead reveal">One team for design and execution, across every room of the home and beyond.</p>
+    <h2 data-cms-html="home.services.title" class="reveal">What We <em>Do</em></h2>
+    <p data-cms="home.services.text" class="lead reveal">One team for design and execution, across every room of the home and beyond.</p>
   </div></div>
   <div class="wrap svc-body">
     <div class="scards stagger">
-      <a class="scard reveal" href="services/complete-home-interiors.html"><img loading="lazy" src="assets/projects/p5/02.webp" alt="Complete Home Interiors"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg></span><b>Complete Home Interiors</b><span class="sd">Every room of the home designed and built as one connected project.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/modular-kitchens.html"><img loading="lazy" src="assets/projects/p5/03.webp" alt="Modular Kitchens"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M18 4h12l6 12H12z"/><path d="M6 22h36v10H6z"/><path d="M12 27h8M28 27h8M24 16v6"/></svg></span><b>Modular Kitchens</b><span class="sd">Kitchens, utility and tall units planned around how you cook and store.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/wardrobes-and-walk-ins.html"><img loading="lazy" src="assets/projects/p2/08.webp" alt="Wardrobes and Walk-ins"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/></svg></span><b>Wardrobes and Walk-ins</b><span class="sd">Fitted wardrobes, walk-in closets and dressing units built to the room.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/living-room-and-tv-units.html"><img loading="lazy" src="assets/projects/p2/01.webp" alt="Living Room and TV Units"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="9" y="5" width="30" height="17" rx="1.5"/><path d="M5 27h38v5H5zM16 27v5M32 27v5"/></svg></span><b>Living Room and TV Units</b><span class="sd">Feature walls, TV units, display shelving and seating layouts.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/bedroom-interiors.html"><img loading="lazy" src="assets/projects/p5/05.webp" alt="Bedroom Interiors"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M5 30V10M5 22h38v8M43 30v3M5 30v3"/><path d="M9 22v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5M22 22v-3a3 3 0 0 1 3-3h13a5 5 0 0 1 5 5v1"/></svg></span><b>Bedrooms</b><span class="sd">Comfortable, functional and personalised spaces for rest and storage.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/kids-rooms.html"><img loading="lazy" src="assets/projects/p4/05.webp" alt="Kids’ Rooms"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M6 30V8M6 16h36v14M6 30h36M42 30v3M6 30v3M6 23h36"/><path d="M12 16v-4h8v4"/><circle cx="34" cy="8" r="3"/></svg></span><b>Kids’ Rooms</b><span class="sd">Safe, creative and practical spaces that grow with your child.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
-      <a class="scard reveal" href="services/pooja-rooms.html"><img loading="lazy" src="assets/projects/p2/07.webp" alt="Pooja Rooms and Units"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 3c3 4 3 7 0 9-3-2-3-5 0-9z"/><path d="M14 16h20l3 6H11zM14 22v10M34 22v10M10 32h28M20 32v-6h8v6"/></svg></span><b>Pooja Rooms</b><span class="sd">Calm, elegant and traditional spaces for your home.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/complete-home-interiors.html"><img loading="lazy" src="assets/projects/p5/02.webp" alt="Complete Home Interiors"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg></span><b data-cms="svc.complete-home-interiors.title">Complete Home Interiors</b><span class="sd" data-cms="svc.complete-home-interiors.tag">Every room of the home designed and built as one connected project.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/modular-kitchens.html"><img loading="lazy" src="assets/projects/p5/03.webp" alt="Modular Kitchens"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M18 4h12l6 12H12z"/><path d="M6 22h36v10H6z"/><path d="M12 27h8M28 27h8M24 16v6"/></svg></span><b data-cms="svc.modular-kitchens.title">Modular Kitchens</b><span class="sd" data-cms="svc.modular-kitchens.tag">Kitchens, utility and tall units planned around how you cook and store.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/wardrobes-and-walk-ins.html"><img loading="lazy" src="assets/projects/p2/08.webp" alt="Wardrobes and Walk-ins"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/></svg></span><b data-cms="svc.wardrobes-and-walk-ins.title">Wardrobes and Walk-ins</b><span class="sd" data-cms="svc.wardrobes-and-walk-ins.tag">Fitted wardrobes, walk-in closets and dressing units built to the room.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/living-room-and-tv-units.html"><img loading="lazy" src="assets/projects/p2/01.webp" alt="Living Room and TV Units"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><rect x="9" y="5" width="30" height="17" rx="1.5"/><path d="M5 27h38v5H5zM16 27v5M32 27v5"/></svg></span><b data-cms="svc.living-room-and-tv-units.title">Living Room and TV Units</b><span class="sd" data-cms="svc.living-room-and-tv-units.tag">Feature walls, TV units, display shelving and seating layouts.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/bedroom-interiors.html"><img loading="lazy" src="assets/projects/p5/05.webp" alt="Bedroom Interiors"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M5 30V10M5 22h38v8M43 30v3M5 30v3"/><path d="M9 22v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5M22 22v-3a3 3 0 0 1 3-3h13a5 5 0 0 1 5 5v1"/></svg></span><b data-cms="svc.bedroom-interiors.title">Bedrooms</b><span class="sd" data-cms="svc.bedroom-interiors.tag">Comfortable, functional and personalised spaces for rest and storage.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/kids-rooms.html"><img loading="lazy" src="assets/projects/p4/05.webp" alt="Kids’ Rooms"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M6 30V8M6 16h36v14M6 30h36M42 30v3M6 30v3M6 23h36"/><path d="M12 16v-4h8v4"/><circle cx="34" cy="8" r="3"/></svg></span><b data-cms="svc.kids-rooms.title">Kids’ Rooms</b><span class="sd" data-cms="svc.kids-rooms.tag">Safe, creative and practical spaces that grow with your child.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <a class="scard reveal" href="services/pooja-rooms.html"><img loading="lazy" src="assets/projects/p2/07.webp" alt="Pooja Rooms and Units"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 3c3 4 3 7 0 9-3-2-3-5 0-9z"/><path d="M14 16h20l3 6H11zM14 22v10M34 22v10M10 32h28M20 32v-6h8v6"/></svg></span><b data-cms="svc.pooja-rooms.title">Pooja Rooms</b><span class="sd" data-cms="svc.pooja-rooms.tag">Calm, elegant and traditional spaces for your home.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
       <a class="scard reveal" href="services.html#more-services"><img loading="lazy" src="assets/projects/p4/07.webp" alt="Terrace lounge"><span class="sbody"><span class="sic"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 16h32M12 16v16M36 16v16"/><path d="M4 12v20M4 22h6v10M44 12v20M44 22h-6v10"/></svg></span><b>Other Spaces</b><span class="sd">Balconies, home offices, utility areas and more.</span></span><span class="sgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <div class="smore reveal" id="more-services"><b>We also take on</b><ul><li><a href="services/dining-and-crockery-units.html">Dining and Crockery Units</a></li><li><a href="services/study-and-home-office.html">Study and Home Office</a></li><li><a href="services/false-ceilings.html">False Ceilings</a></li><li><a href="services/lighting-design.html">Lighting Design</a></li><li><a href="services/wall-panelling-and-cladding.html">Wall Panelling and Cladding</a></li><li><a href="services/bathroom-interiors.html">Bathroom Interiors</a></li><li><a href="services/foyers-lobbies-and-staircases.html">Foyers, Lobbies and Staircases</a></li><li><a href="services/balconies-and-terraces.html">Balconies and Terraces</a></li><li><a href="services/custom-furniture.html">Custom Furniture</a></li><li><a href="services/curtains-and-soft-furnishings.html">Curtains and Soft Furnishings</a></li><li><a href="services/space-planning.html">Space Planning</a></li><li><a href="services/3d-design-and-visualisation.html">3D Design and Visualisation</a></li><li><a href="services/renovation-and-civil-work.html">Renovation and Civil Work</a></li><li><a href="services/office-and-commercial-interiors.html">Office and Commercial Interiors</a></li><li><a href="services/turnkey-solutions.html">Turnkey Solutions</a></li></ul></div>
@@ -130,14 +131,14 @@ a{color:inherit;text-decoration:none}
 
 <section class="sec mid" id="projects"><div class="wrap">
   <div class="eyebrow reveal">Projects</div>
-  <h2 class="reveal">Homes we have <em>designed</em></h2>
-  <p class="lead reveal">3D design views from recent Bengaluru homes. Open a project to see it room by room.</p>
+  <h2 data-cms-html="home.projects.title" class="reveal">Homes we have <em>designed</em></h2>
+  <p data-cms="home.projects.text" class="lead reveal">3D design views from recent Bengaluru homes. Open a project to see it room by room.</p>
   <div class="proj-grid stagger" id="proj-grid"></div>
 </div></section>
 
 <section class="sec dark" id="testimonials"><div class="wrap">
   <div class="eyebrow reveal">Reviews</div>
-  <h2 class="reveal">What our <em>clients</em> say</h2>
+  <h2 data-cms-html="home.testimonials.title" class="reveal">What our <em>clients</em> say</h2>
   <div id="quotes-wrap"><div class="quotes" id="quotes"></div></div>
   <div class="greview reveal" id="greview">
     <div class="gscore"><b id="g-rating"></b><span class="stars" id="g-stars" role="img"></span><span id="g-count"></span></div>
@@ -150,7 +151,7 @@ a{color:inherit;text-decoration:none}
 
 <section class="sec light" id="blog"><div class="wrap">
   <div class="eyebrow reveal">Blog</div>
-  <h2 class="reveal">Ideas for your <em>home</em></h2>
+  <h2 data-cms-html="home.blog.title" class="reveal">Ideas for your <em>home</em></h2>
   <!--BLOG-HOME--><div class="blog-grid stagger">
     <a class="post reveal" href="blog/living-room-tv-wall-ideas.html"><img loading="lazy" src="assets/projects/p2/01_t.webp" alt="Living room TV wall with arched panel and warm lighting"><div><small>Living Room · 2 min read</small><b>Designing a living room TV wall</b><p>Screen height, hidden wiring, materials and storage for the wall everyone looks at.</p></div></a>
     <a class="post reveal" href="blog/planning-a-modular-kitchen.html"><img loading="lazy" src="assets/projects/p2/04_t.webp" alt="Modular kitchen with cream shutters and open shelving"><div><small>Kitchen · 2 min read</small><b>Planning a modular kitchen that works</b><p>The work triangle, storage zones and the decisions worth making before the carpenter arrives.</p></div></a>
@@ -163,15 +164,15 @@ a{color:inherit;text-decoration:none}
   <img class="ct-bg" src="assets/projects/p5/02.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="eyebrow reveal">Contact Us</div>
-    <h2 class="reveal">Let’s Design Your <em>Dream Home</em></h2>
-    <p class="lead reveal">Talk to our design team for a free consultation and a tailored plan for your home.</p>
+    <h2 data-cms-html="home.contact.title" class="reveal">Let’s Design Your <em>Dream Home</em></h2>
+    <p data-cms="home.contact.text" class="lead reveal">Talk to our design team for a free consultation and a tailored plan for your home.</p>
     <div class="band-row reveal"><a class="ct-btn" href="contact.html">Book a Free Consultation →</a><a class="band-link" id="band-phone" href="#" hidden></a><a class="band-link" id="band-email" href="#" hidden></a></div>
   </div>
 </section>
 
 
 
-<footer class="foot"><span>© <span id="yr"></span> Dwaaraka Interiors, Bengaluru</span><nav><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></nav><span class="social"><a href="https://www.instagram.com/dwaarakainteriors_/" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2"/></svg></a><a href="https://www.facebook.com/profile.php?id=61550339926012" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.600c0-.9.3-1.6 1.6-1.600h1.700V4.100C16.5 4.1 15.5 4 14.4 4c-2.4 0-4 1.5-4 4.100v2.500H7.700v3.200h2.700V22z"/></svg></a><a href="https://www.youtube.com/channel/UC1Doo7NAKjnDZKaJkS7RbQg" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.200a2.7 2.7 0 0 0-1.9-1.900C18 4.8 12 4.8 12 4.800s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.900C2 8.9 2 12 2 12s0 3.1.4 4.800a2.7 2.7 0 0 0 1.9 1.900c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.900c.4-1.7.4-4.8.4-4.800s0-3.1-.4-4.800zM10 15.200V8.800l5.5 3.200z"/></svg></a></span><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
+<footer class="foot"><span>© <span id="yr"></span> Dwaaraka Interiors, Bengaluru</span><nav><a href="about.html">About</a><a href="services.html">Services</a><a href="projects.html">Projects</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a></nav><span class="social"><a data-social="instagram" href="https://www.instagram.com/dwaarakainteriors_/" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2"/></svg></a><a data-social="facebook" href="https://www.facebook.com/profile.php?id=61550339926012" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.600c0-.9.3-1.6 1.6-1.600h1.700V4.100C16.5 4.1 15.5 4 14.4 4c-2.4 0-4 1.5-4 4.100v2.500H7.700v3.200h2.700V22z"/></svg></a><a data-social="youtube" href="https://www.youtube.com/channel/UC1Doo7NAKjnDZKaJkS7RbQg" target="_blank" rel="noopener" aria-label="Dwaaraka Interiors on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.200a2.7 2.7 0 0 0-1.9-1.900C18 4.8 12 4.8 12 4.800s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.900C2 8.9 2 12 2 12s0 3.1.4 4.800a2.7 2.7 0 0 0 1.9 1.900c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.900c.4-1.7.4-4.8.4-4.800s0-3.1-.4-4.800zM10 15.200V8.800l5.5 3.200z"/></svg></a></span><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project gallery">
   <div class="lb-top"><div><b id="lb-title"></b><small id="lb-cap"></small></div><button class="lb-btn" id="lb-close" aria-label="Close gallery">✕</button></div>
@@ -179,7 +180,7 @@ a{color:inherit;text-decoration:none}
   <div class="lb-strip" id="lb-strip"></div>
 </div>
 
-<script>
+<script>window.DW_CMS_READY.then(function(){if(window.DW_HERO_VIDEO)return;
 // Scroll-scrubbed Blender sequence (camera "DK_ScrollCam", frames 400-579) over the supplied room photo:
 // wide view -> up to the D -> along the letters at walking height -> into the ring of the R.
 // The foreground plant is its own layer: it sways in the breeze and slides out of frame as the camera moves in.
@@ -272,7 +273,8 @@ const up=()=>{dragging=false;cv.style.cursor='grab'};cv.addEventListener('pointe
 cv.addEventListener('dblclick',()=>{panX=panY=panVX=0;zoomT=1;dirty=true});
 window.__t=(p,t)=>{target=cur=p;vel=0;draw(p,t)};window.__pan=(x)=>{panX=x*dpr();zoomT=zoom=cv.width>=cv.height?1.16:1;dirty=true};
 size();readScroll();requestAnimationFrame(tick);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();dirty=true});
-</script>
+
+});</script>
 <script src="js/vendor/lenis.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/projects.js"></script>

@@ -39,7 +39,7 @@ home = open(os.path.join(ROOT, "index.html")).read()
 a = home.index('<div class="scards stagger">'); b = home.index("</section>", a)
 SHORT = {"bedroom-interiors": "Bedrooms", "pooja-rooms": "Pooja Rooms"}
 card = lambda s, title=None: (f'\n      <a class="scard reveal" href="services/{s[0]}.html"><img loading="lazy" src="assets/projects/{s[6][0]}.webp" alt="{e(s[1])}">'
-                              f'<span class="sbody"><span class="sic">{svg(s[2])}</span><b>{title or SHORT.get(s[0], s[1])}</b><span class="sd">{e(s[3])}</span></span>{ARROW}</a>')
+                              f'<span class="sbody"><span class="sic">{svg(s[2])}</span><b data-cms="svc.{s[0]}.title">{title or SHORT.get(s[0], s[1])}</b><span class="sd" data-cms="svc.{s[0]}.tag">{e(s[3])}</span></span>{ARROW}</a>')
 other = ('\n      <a class="scard reveal" href="services.html#more-services"><img loading="lazy" src="assets/projects/p4/07.webp" alt="Terrace lounge">'
          f'<span class="sbody"><span class="sic">{svg("dine")}</span><b>Other Spaces</b><span class="sd">Balconies, home offices, utility areas and more.</span></span>{ARROW}</a>')
 chips = "".join(f'<li><a href="services/{s[0]}.html">{e(s[1])}</a></li>' for s in S if s[0] not in CARDS)
@@ -65,7 +65,7 @@ for i, (slug, title, ic, tag, intro, inc, imgs) in enumerate(S):
 <title>{e(title)} in Bengaluru | Dwaaraka Interiors</title>
 <meta name="description" content="{e(tag)} Dwaaraka Interiors, Padmanabhanagar, Bengaluru.">
 <meta property="og:title" content="{e(title)} | Dwaaraka Interiors"><meta property="og:description" content="{e(tag)}">
-<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/pages.css">
+<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/pages.css"><script src="../js/cms.js"></script>
 <style>*{{box-sizing:border-box}}html,body{{margin:0;background:#17100b;color:var(--cream);font-family:Manrope,system-ui,sans-serif}}a{{color:inherit;text-decoration:none}}</style></head>
 <body>{nav}
 <main>
@@ -73,14 +73,14 @@ for i, (slug, title, ic, tag, intro, inc, imgs) in enumerate(S):
   <div class="svc-hero sp-hero"><img src="../assets/projects/{imgs[0]}.webp" alt="{e(title)}" data-par="0.05"><div class="wrap">
     <a class="sp-back reveal" href="../services.html">← All services</a>
     <div class="sp-ic reveal">{svg(ic)}</div>
-    <h1 class="reveal">{e(title)}</h1>
-    <p class="lead reveal">{e(tag)}</p>
+    <h1 class="reveal" data-cms="svc.{slug}.title">{e(title)}</h1>
+    <p class="lead reveal" data-cms="svc.{slug}.tag">{e(tag)}</p>
     <a class="ct-btn sp-cta reveal" href="../contact.html">Get a Free Consultation →</a>
   </div></div>
   <div class="wrap sp-body">
     <div class="sp-two">
-      <div class="reveal"><div class="eyebrow">Overview</div><h2 class="sp-h">How we approach <em>it</em></h2><p class="sp-intro">{e(intro)}</p></div>
-      <div class="sp-inc reveal"><b>What is included</b><ul>{"".join(f"<li>{e(x)}</li>" for x in inc)}</ul></div>
+      <div class="reveal"><div class="eyebrow">Overview</div><h2 class="sp-h">How we approach <em>it</em></h2><p class="sp-intro" data-cms="svc.{slug}.intro">{e(intro)}</p></div>
+      <div class="sp-inc reveal"><b>What is included</b><ul data-cms-list="svc.{slug}.inc">{"".join(f"<li>{e(x)}</li>" for x in inc)}</ul></div>
     </div>
     <div class="eyebrow reveal sp-gap">From our projects</div>
     <div class="sp-gal stagger">{"".join(f'<figure class="reveal"><img loading="lazy" src="../assets/projects/{g}.webp" alt="{e(title)}: design view {n+1}"></figure>' for n, g in enumerate(imgs))}</div>

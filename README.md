@@ -18,3 +18,8 @@ Testimonials and the Google reviews block stay hidden until real content is adde
 - `/admin/` is the admin panel. Sign-in is checked on the server by `api/admin/login.js`; the user name, a one-way hash of the password and the cookie-signing secret are Vercel environment variables (`ADMIN_USER`, `ADMIN_PASS_HASH`, `ADMIN_SESSION_SECRET`), never files in this repository.
 - To change the password: `node tools/admin-hash.js "<new password>"`, put the output in `ADMIN_PASS_HASH` in Vercel, and redeploy.
 - The panel is view-only until a database is connected. `python3 tools/build_admin.py` refreshes its blog and services lists.
+
+## Content management (preview mode)
+- `js/cms.js` is the content layer. `DWStore` inside it currently keeps admin edits, uploaded images, enquiries and visit events in the browser (IndexedDB). Connecting a database means replacing the functions in `DWStore` with API calls; the admin panel (`admin/app.js`) and the site do not change.
+- Editable text is marked in the HTML with `data-cms`, `data-cms-html`, `data-cms-list` and `data-cms-src` attributes.
+- Home header mode (3D scroll or video with parallax), popup settings, gallery, testimonials, contact details and marketing tag IDs are all read from the same store.

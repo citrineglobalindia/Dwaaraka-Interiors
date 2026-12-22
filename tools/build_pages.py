@@ -26,7 +26,7 @@ for sid, label, title, desc, lb in PAGES:
 <title>{title} | Dwaaraka Interiors, Bengaluru</title>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title} | Dwaaraka Interiors"><meta property="og:description" content="{desc}">
-<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/pages.css"><script src="js/cms.js"></script>
 <style>*{{box-sizing:border-box}}html,body{{margin:0;background:#17100b;color:var(--cream);font-family:Manrope,system-ui,sans-serif}}a{{color:inherit;text-decoration:none}}
 main>.sec:first-child{{min-height:62vh}}.svc-hero{{padding-top:clamp(56px,9vh,96px)}}</style></head>
 <body>{n}

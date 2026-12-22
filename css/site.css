@@ -289,3 +289,11 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* numbers: upright lining figures everywhere (no old-style or italic numerals) */
 *,*::before,*::after{font-variant-numeric:lining-nums!important}
 .step::before{font-style:normal;font-weight:600;font-size:30px}
+
+/* Home header as a looping video with parallax (chosen in the admin panel) */
+#hero.vhero{height:100vh!important;min-height:560px;overflow:hidden}
+#hero.vhero .stage{position:relative;height:100%;top:auto}
+#hero.vhero canvas,#hero.vhero #drag,#hero.vhero #load,#hero.vhero #inside{display:none}
+.vh-v{position:absolute;inset:-6% 0 0 0;width:100%;height:112%;object-fit:cover;will-change:transform;transform-origin:50% 40%}
+.vh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,9,5,.55) 0%,rgba(15,9,5,.12) 34%,rgba(15,9,5,.2) 62%,rgba(15,9,5,.82) 100%);pointer-events:none}
+#hero.vhero #head,#hero.vhero #svc{will-change:transform,opacity}
