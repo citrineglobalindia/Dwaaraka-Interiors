@@ -9,15 +9,30 @@
   const onScroll=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight*.6);
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  // reveal
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // smooth, weighted page scrolling (mouse wheel and trackpad); touch devices keep their native momentum
+  let lenis=null;
+  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.25,easing:t=>1-Math.pow(1-t,4),smoothWheel:true,wheelMultiplier:.9});window.__lenis=lenis;
+    const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;
+    e.preventDefault();if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:-64,duration:1.6});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
+  // reveal on scroll, with children of .stagger groups following one another
+  document.querySelectorAll('h2.reveal').forEach(h=>{h.innerHTML='<span class="ln">'+h.innerHTML+'</span>'});
+  const stag=g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%6));
+  document.querySelectorAll('.stagger').forEach(stag);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+  // gentle parallax on marked images
+  const pars=[...document.querySelectorAll('[data-par]')];
+  if(pars.length&&!reduce){const tick=()=>{const vh=innerHeight;for(const p of pars){const r=p.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
+      p.style.transform=`translate3d(0,${((r.top+r.height/2)-vh/2)*-parseFloat(p.dataset.par)}px,0) scale(1.14)`}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
   // projects
   const grid=$('#proj-grid');
   P.forEach((p,pi)=>{const b=el('button','proj reveal');b.type='button';
     b.innerHTML=`<img loading="lazy" src="${p.images[0].thumb}" alt="${esc(p.title)}: ${esc(p.images[0].cap)}"><span class="count">${p.images.length} views</span><span class="meta"><span>${esc(p.place)}</span><b>${esc(p.title)}</b></span>`;
-    b.addEventListener('click',()=>openLb(pi,0));grid.appendChild(b);io.observe(b)});
+    b.addEventListener('click',()=>openLb(pi,0));grid.appendChild(b);io.observe(b)});stag(grid);
 
   // lightbox
   const lb=$('#lb'),lbImg=$('#lb-img'),strip=$('#lb-strip');let cp=0,ci=0,lastFocus=null;
@@ -26,8 +41,8 @@
     strip.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===ci);if(k===ci)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
   function openLb(pi,i){cp=pi;lastFocus=document.activeElement;strip.innerHTML='';
     P[pi].images.forEach((im,k)=>{const b=el('button');b.type='button';b.innerHTML=`<img src="${im.thumb}" alt="${esc(im.cap)}">`;b.addEventListener('click',()=>show(k));strip.appendChild(b)});
-    lb.classList.add('open');document.documentElement.style.overflow='hidden';show(i);$('#lb-close').focus()}
-  function closeLb(){lb.classList.remove('open');document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
+    lb.classList.add('open');document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();show(i);$('#lb-close').focus()}
+  function closeLb(){lb.classList.remove('open');document.documentElement.style.overflow='';if(lenis)lenis.start();if(lastFocus)lastFocus.focus()}
   $('#lb-close').addEventListener('click',closeLb);$('#lb-prev').addEventListener('click',()=>show(ci-1));$('#lb-next').addEventListener('click',()=>show(ci+1));
   addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
   let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});

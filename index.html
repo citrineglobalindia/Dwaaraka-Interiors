@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dwaaraka Interiors | Home interiors, modular kitchens and turnkey design in Bengaluru</title>
 <meta name="description" content="Dwaaraka Interiors designs and builds home interiors in Bengaluru: living rooms, modular kitchens, wardrobes, pooja units and complete turnkey homes, presented in 3D before work begins.">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <style>
 :root{--bg:#17100b;--amber:#f0a020;--amber2:#c9851a;--cream:#f6efe4;--ink:#2a1f18}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Jost,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -18,11 +19,11 @@ a{color:inherit;text-decoration:none}
 
 <style>
 .nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px clamp(18px,5vw,90px)}
-.logo{line-height:1}.logo b{display:block;font-weight:600;font-size:clamp(20px,2vw,28px);letter-spacing:.06em}
+.logo{line-height:1}.logo b{display:block;font-weight:600;font-size:clamp(19px,1.8vw,25px);letter-spacing:.14em}
 .logo span{display:block;color:var(--amber);font-size:.42em;font-size:11px;letter-spacing:.55em;margin-top:5px;text-align:center}
-.links{display:flex;gap:clamp(16px,2.8vw,46px);font-size:16px}
+.links{display:flex;gap:clamp(16px,2.8vw,46px);font-size:14.5px;letter-spacing:.06em;font-weight:500}
 .links a{padding-bottom:8px;border-bottom:2px solid transparent}.links a.on{color:var(--amber);border-color:var(--amber)}
-.cta{display:inline-block;background:linear-gradient(180deg,#d99a2b,#a9700f);padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 6px 24px rgba(240,160,32,.25)}
+.cta{display:inline-block;background:linear-gradient(180deg,#d99a2b,#a9700f);padding:13px 24px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.04em;white-space:nowrap;box-shadow:0 6px 24px rgba(240,160,32,.25)}
 .burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(0,0,0,.25);color:inherit;font-size:20px;cursor:pointer}
 @media(max-width:900px){
   .links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:rgba(23,16,11,.97);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 18px}
@@ -44,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .head{position:absolute;inset:17% 0 auto 0;text-align:center;padding:0 16px;will-change:opacity,transform}
 .kicker{display:flex;align-items:center;justify-content:center;gap:22px;font-size:clamp(11px,1.45vw,22px);letter-spacing:.5em;text-indent:.5em}
 .kicker::before,.kicker::after{content:"";width:clamp(24px,8vw,140px);height:1px;background:var(--amber2)}
-.head h1{margin:.1em 0 0;font:italic 500 clamp(40px,7.2vw,118px)/1.02 "Playfair Display",Georgia,serif;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.head h1{margin:.08em 0 0;letter-spacing:-.01em;font:italic 500 clamp(46px,8.2vw,136px)/1 "Cormorant Garamond",Georgia,serif;text-shadow:0 6px 40px rgba(0,0,0,.55)}
 .head h1 em{color:var(--amber);font-style:italic}
 .head .cta{display:none;margin-top:20px}
 .svc{position:absolute;inset:auto 0 4.5% 0;display:flex;justify-content:center;will-change:opacity}
@@ -53,7 +54,7 @@ a{color:inherit;text-decoration:none}
 .svc svg{display:block;width:clamp(26px,2.6vw,42px);height:auto;margin:0 auto 8px;stroke:var(--amber);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;opacity:0;pointer-events:none}
 .inside small{color:var(--amber);letter-spacing:.4em;font-size:12px}
-.inside h2{font:italic 500 clamp(36px,6vw,88px)/1.05 "Playfair Display",Georgia,serif;margin:.2em 0 .25em}
+.inside h2{font:italic 500 clamp(42px,6.8vw,100px)/1.02 "Cormorant Garamond",Georgia,serif;margin:.2em 0 .25em}
 .inside p{max-width:520px;margin:0;opacity:.8;font-size:clamp(15px,1.4vw,19px)}
 .hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;opacity:.55}
 .drag{position:absolute;right:16px;bottom:10px;font-size:10px;letter-spacing:.25em;opacity:.6;transition:opacity .6s;pointer-events:none}
@@ -96,9 +97,9 @@ a{color:inherit;text-decoration:none}
       <h2>Interiors you can <em>see</em> before they are built</h2>
       <p class="lead">Dwaaraka Interiors is a Bengaluru studio that designs and builds complete home interiors. Every project starts with a 3D design presentation of each room, so you approve the layout, materials and lighting before any work begins on site.</p>
     </div>
-    <div class="about-img reveal"><img loading="lazy" src="assets/projects/p4/01.webp" alt="Living room designed by Dwaaraka Interiors"></div>
+    <div class="about-img reveal clip"><img data-par="0.10" loading="lazy" src="assets/projects/p4/01.webp" alt="Living room designed by Dwaaraka Interiors"></div>
   </div>
-  <div class="steps">
+  <div class="steps stagger">
     <div class="step reveal"><b>Consultation</b><span>We visit, measure and understand how your family uses each room.</span></div>
     <div class="step reveal"><b>3D design</b><span>You receive room-by-room 3D views and refine them with us.</span></div>
     <div class="step reveal"><b>Execution</b><span>Our team builds and installs to the approved design.</span></div>
@@ -110,7 +111,7 @@ a{color:inherit;text-decoration:none}
   <div class="eyebrow reveal">Services</div>
   <h2 class="reveal">What we <em>do</em></h2>
   <p class="lead reveal">One team for design and execution, across every room of the home.</p>
-  <div class="svc-grid">
+  <div class="svc-grid stagger">
     <div class="svc-card reveal"><svg viewBox="0 0 48 36"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg><b>Home Interiors</b><p>Living rooms, bedrooms, foyers and pooja units designed as one connected home.</p></div>
     <div class="svc-card reveal"><svg viewBox="0 0 48 36"><path d="M18 4h12l6 12H12z"/><path d="M6 22h36v10H6z"/><path d="M12 27h8M28 27h8M24 16v6"/></svg><b>Modular Kitchens</b><p>Kitchens, utility and crockery units planned around how you cook and store.</p></div>
     <div class="svc-card reveal"><svg viewBox="0 0 48 36"><rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/></svg><b>Wardrobes</b><p>Fitted and walk-in wardrobes with dressing units, built to the room.</p></div>
@@ -123,7 +124,7 @@ a{color:inherit;text-decoration:none}
   <div class="eyebrow reveal">Projects</div>
   <h2 class="reveal">Homes we have <em>designed</em></h2>
   <p class="lead reveal">3D design views from recent Bengaluru homes. Open a project to see it room by room.</p>
-  <div class="proj-grid" id="proj-grid"></div>
+  <div class="proj-grid stagger" id="proj-grid"></div>
 </div></section>
 
 <section class="sec dark" id="testimonials"><div class="wrap">
@@ -136,7 +137,7 @@ a{color:inherit;text-decoration:none}
 <section class="sec light" id="blog"><div class="wrap">
   <div class="eyebrow reveal">Blog</div>
   <h2 class="reveal">Ideas for your <em>home</em></h2>
-  <div class="blog-grid">
+  <div class="blog-grid stagger">
     <a class="post reveal" href="blog/planning-a-modular-kitchen.html"><img loading="lazy" src="assets/projects/p2/04_t.webp" alt="Modular kitchen with cream shutters"><div><small>Kitchens</small><b>Planning a modular kitchen that works</b><p>The work triangle, storage zones and the decisions worth making before the carpenter arrives.</p></div></a>
     <a class="post reveal" href="blog/designing-a-pooja-room.html"><img loading="lazy" src="assets/projects/p6/03_t.webp" alt="Pooja unit beside a dining area"><div><small>Pooja rooms</small><b>Designing a pooja space for a modern home</b><p>Placement, lighting, storage and materials for a calm corner, whether it is a room or a niche.</p></div></a>
     <a class="post reveal" href="blog/false-ceiling-and-lighting.html"><img loading="lazy" src="assets/projects/p5/01_t.webp" alt="Living room with layered lighting"><div><small>Lighting</small><b>False ceilings and layered lighting</b><p>How cove, spot and accent lights work together, and where a false ceiling is worth having.</p></div></a>
@@ -233,7 +234,7 @@ let vel=0,lastMs=0;
 function tick(ms){
   const dt=Math.min(.05,((ms||0)-lastMs)/1000)||.016;lastMs=ms||0;
   // camera follows the scroll like a weighted dolly (critically damped spring): eases in, eases out, never overshoots
-  const W0=reduce?40:6.5,acc=W0*W0*(target-cur)-2*W0*vel;vel+=acc*dt;cur+=vel*dt;
+  const W0=reduce?40:(window.__lenis?13:6.5),acc=W0*W0*(target-cur)-2*W0*vel;vel+=acc*dt;cur+=vel*dt;
   if(!dragging&&Math.abs(panVX)>.2){panX+=panVX;panVX*=.92;dirty=true}                 // drag inertia
   if(Math.abs(zoomT-zoom)>.0005){zoom+=(zoomT-zoom)*.12;dirty=true}
   const moving=Math.abs(target-cur)>.00005||Math.abs(vel)>.0002,live=cur<.10&&!reduce&&scrollY<hero.offsetHeight;
@@ -259,6 +260,7 @@ cv.addEventListener('dblclick',()=>{panX=panY=panVX=0;zoomT=1;dirty=true});
 window.__t=(p,t)=>{target=cur=p;vel=0;draw(p,t)};window.__pan=(x)=>{panX=x*dpr();zoomT=zoom=cv.width>=cv.height?1.16:1;dirty=true};
 size();readScroll();requestAnimationFrame(tick);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();dirty=true});
 </script>
+<script src="js/vendor/lenis.min.js"></script>
 <script src="js/config.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/site.js"></script>
