@@ -5,7 +5,7 @@ window.DW_CONFIG = {
   email: "",            // enquiry form falls back to email when WhatsApp is empty
   address: "Bengaluru, Karnataka",
   mapsUrl: "",          // Google Maps link to the studio
-  googleReviewsUrl: "", // link to the Google Business listing; the reviews block stays hidden until this is set
+  googleReviewsUrl: "https://share.google/njV46HT7q9fkdJi9k", // link to the Google Business listing; the reviews block stays hidden until this is set
   instagram: ""
 };
 // Real client testimonials only: { quote: "...", name: "...", detail: "3BHK, Whitefield" }
