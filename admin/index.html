@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin | Dwaaraka Interiors</title>
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+:root{--bg:#17100b;--panel:#21160e;--line:rgba(246,239,228,.12);--amber:#f0a020;--amber2:#c9851a;--cream:#f6efe4;--ink:#2a1f18;--paper:#f6efe4;--serif:"Cormorant Garamond",Georgia,serif}
+*,*::before,*::after{box-sizing:border-box;font-variant-numeric:lining-nums!important}
+html,body{margin:0;height:100%;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.logo b{display:block;letter-spacing:.06em;font-size:22px;line-height:1.1}.logo span{display:block;color:var(--amber);font-size:10px;letter-spacing:.55em}
+/* sign in */
+.login{min-height:100%;display:grid;grid-template-columns:1.1fr .9fr;background:var(--bg);color:var(--cream)}
+.login-art{position:relative;background:url(../assets/projects/p5/02.webp) center/cover}.login-art::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(23,14,8,.25),rgba(23,14,8,.85))}
+.login-art div{position:absolute;left:clamp(24px,5vw,70px);bottom:clamp(24px,6vh,70px);z-index:1;max-width:460px}.login-art h1{font:italic 500 clamp(34px,4vw,56px)/1.05 var(--serif);margin:0 0 10px}.login-art p{margin:0;opacity:.85;line-height:1.6}
+.login-f{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,90px)}
+.login-f h2{font:500 clamp(30px,3vw,40px)/1.1 var(--serif);margin:34px 0 6px}.login-f p.sub{margin:0 0 26px;opacity:.7;font-size:15px}
+.login-f label{display:block;font-size:13.5px;font-weight:600;margin-bottom:16px}
+.inp{display:flex;align-items:center;margin-top:7px;background:rgba(255,255,255,.06);border:1px solid rgba(246,239,228,.2);border-radius:12px;padding:0 14px}.inp:focus-within{border-color:var(--amber);box-shadow:0 0 0 3px rgba(240,160,32,.18)}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--cream);font:inherit;font-size:16px;padding:14px 0;outline:none}.inp button{border:0;background:none;color:var(--cream);opacity:.7;font-size:13px}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:700;color:#fff;background:linear-gradient(180deg,#d9a03a,#a8700f);box-shadow:0 10px 24px rgba(150,95,10,.3)}.btn:disabled{opacity:.6;cursor:wait}
+.login-f .btn{width:100%;margin-top:6px;font-size:16px}.err{min-height:1.4em;margin:12px 0 0;font-size:14px;color:#ff9f85}
+.back{margin-top:26px;font-size:14px;opacity:.7;text-decoration:none}.back:hover{opacity:1;color:var(--amber)}
+/* app */
+.app{min-height:100%;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.side{background:var(--bg);color:var(--cream);padding:24px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .logo{padding:4px 10px 22px}.side small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.45;padding:14px 12px 6px}
+.nb{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--cream);text-align:left;padding:11px 12px;border-radius:10px;font-size:15px;opacity:.82}
+.nb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.nb:hover{background:rgba(246,239,228,.07);opacity:1}
+.nb.on{background:linear-gradient(90deg,rgba(240,160,32,.22),rgba(240,160,32,.04));color:var(--amber);opacity:1;font-weight:600}.nb em{margin-left:auto;font-style:normal;font-size:12px;background:rgba(246,239,228,.12);border-radius:999px;padding:2px 9px;color:var(--cream)}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.who{display:flex;align-items:center;gap:10px;padding:6px 10px 10px}.who i{width:36px;height:36px;border-radius:50%;background:var(--amber2);display:grid;place-items:center;font-style:normal;font-weight:700}
+.who b{display:block;font-size:14.5px}.who span{font-size:12px;opacity:.6}
+.main{padding:clamp(18px,3vw,38px);min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:22px}.top h1{font:500 clamp(30px,3.2vw,42px)/1.05 var(--serif);margin:0}.top p{margin:4px 0 0;font-size:14.5px;opacity:.7}
+.ghost{border:1px solid rgba(42,31,24,.25);background:#fff;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;text-decoration:none;display:inline-block}.ghost:hover{border-color:var(--amber2);color:var(--amber2)}
+.note{background:#fff7e8;border:1px solid rgba(201,133,26,.4);border-radius:14px;padding:14px 18px;font-size:14.5px;line-height:1.55;margin-bottom:22px}.note b{color:#8a5a14}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:24px}
+.tile{background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 10px 30px rgba(60,40,20,.07);border:0;text-align:left;display:block;width:100%}.tile:hover{box-shadow:0 16px 38px rgba(60,40,20,.13)}
+.tile span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber2);font-weight:700}.tile b{display:block;font:600 44px/1.05 var(--serif);margin:8px 0 2px}.tile small{font-size:13.5px;opacity:.7}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(60,40,20,.07);overflow:hidden;margin-bottom:22px}.card-h{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(42,31,24,.09)}
+.card-h h2{font:600 24px/1.1 var(--serif);margin:0}.tools{display:flex;flex-wrap:wrap;gap:8px}.tools input,.tools select{border:1px solid rgba(42,31,24,.22);border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th{text-align:left;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a14;padding:12px 20px;background:#fbf5ea;white-space:nowrap}
+td{padding:13px 20px;border-top:1px solid rgba(42,31,24,.08);vertical-align:top}tr:hover td{background:#fdf9f1}td.t{max-width:520px;line-height:1.5}td .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stars{color:var(--amber2);letter-spacing:1px;white-space:nowrap}.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#f4e4c6;color:#6b4710;white-space:nowrap}.pill.g{background:#dff0e4;color:#22663d}
+.thumb{width:74px;height:48px;object-fit:cover;border-radius:8px;display:block}.lnk{color:#8a5a14;font-weight:600;text-decoration:none;white-space:nowrap}.lnk:hover{text-decoration:underline}
+.empty{padding:46px 24px;text-align:center}.empty h3{font:600 28px/1.1 var(--serif);margin:0 0 8px}.empty p{margin:0 auto;max-width:520px;opacity:.75;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:20px}.pc{border-radius:14px;overflow:hidden;border:1px solid rgba(42,31,24,.1);text-decoration:none;display:block}.pc img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}.pc div{padding:12px 14px}.pc b{display:block;font:600 20px/1.15 var(--serif)}.pc small{opacity:.7}
+dl.set{margin:0;padding:6px 20px 18px;display:grid;grid-template-columns:190px 1fr;gap:0}dl.set dt,dl.set dd{padding:13px 0;border-top:1px solid rgba(42,31,24,.08);margin:0}dl.set dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a14;font-weight:700}dl.set dd{word-break:break-word}
+.menu{display:none}
+@media(max-width:860px){.login{grid-template-columns:1fr}.login-art{display:none}.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-102%);transition:transform .3s}.app.open .side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+  .menu{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(42,31,24,.25);background:#fff}dl.set{grid-template-columns:1fr}dl.set dd{border-top:0;padding-top:0}}
+</style></head>
+<body>
+<div class="login" id="login" hidden>
+  <div class="login-art"><div><h1>Dwaaraka Interiors</h1><p>Website administration. Sign in to review enquiries, reviews and site content.</p></div></div>
+  <form class="login-f" id="lf" autocomplete="on">
+    <a class="logo" href="../index.html" style="text-decoration:none"><b>DWAARAKA</b><span>INTERIORS</span></a>
+    <h2>Admin sign in</h2><p class="sub">Enter your user name and password.</p>
+    <label>User name<span class="inp"><input id="u" name="username" autocomplete="username" required autofocus></span></label>
+    <label>Password<span class="inp"><input id="p" name="password" type="password" autocomplete="current-password" required><button type="button" id="show">Show</button></span></label>
+    <button class="btn" id="go" type="submit">Sign in →</button>
+    <p class="err" id="err" role="alert"></p>
+    <a class="back" href="../index.html">← Back to the website</a>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a class="logo" href="../index.html" style="text-decoration:none"><b>DWAARAKA</b><span>INTERIORS</span></a>
+    <small>Overview</small>
+    <button class="nb on" data-v="dash"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="12" width="7" height="8.5" rx="1.5"/><rect x="3.5" y="15" width="7" height="5.5" rx="1.5"/></svg>Dashboard</button>
+    <button class="nb" data-v="leads"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Enquiries<em id="n-leads">0</em></button>
+    <small>Content</small>
+    <button class="nb" data-v="reviews"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.200L12 17l-5.6 3 1.2-6.200L3 9.500l6.3-.8z"/></svg>Reviews<em id="n-reviews"></em></button>
+    <button class="nb" data-v="projects"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 15l5-4.5 4 3.5 3-2.5 5 4.5"/><circle cx="9" cy="9.5" r="1.3"/></svg>Projects<em id="n-projects"></em></button>
+    <button class="nb" data-v="services"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Services<em id="n-services"></em></button>
+    <button class="nb" data-v="blog"><svg viewBox="0 0 24 24"><path d="M6 3.500h9l4 4V20.500H6z"/><path d="M14.5 3.500V8H19M9 12h7M9 15.500h7"/></svg>Blog<em id="n-blog"></em></button>
+    <small>Site</small>
+    <button class="nb" data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.500M12 18.500V21M3 12h2.500M18.5 12H21M5.6 5.600l1.8 1.800M16.6 16.600l1.8 1.800M5.6 18.400l1.8-1.800M16.6 7.400l1.8-1.8"/></svg>Settings</button>
+    <div class="side-foot"><div class="who"><i id="who-i">R</i><div><b id="who">Admin</b><span>Administrator</span></div></div>
+      <button class="nb" id="out"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>Sign out</button></div>
+  </aside>
+  <main class="main"><div id="view"></div></main>
+</div>
+
+<script src="../js/config.js"></script><script src="../js/projects.js"></script><script src="../js/reviews.js"></script><script src="data.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const C=window.DW_CONFIG||{},P=window.DW_PROJECTS||[],R=window.DW_REVIEWS||[],RM=window.DW_REVIEW_META||{},A=window.DW_ADMIN||{posts:[],services:[]};
+  const api=(path,opt)=>fetch('/api/admin/'+path,Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt));
+  const login=$('#login'),app=$('#app'),err=$('#err');
+  function showLogin(msg){app.hidden=true;login.hidden=false;err.textContent=msg||'';}
+  function showApp(user){login.hidden=true;app.hidden=false;$('#who').textContent=user;$('#who-i').textContent=user.charAt(0).toUpperCase();go(location.hash.slice(1)||'dash')}
+  api('session').then(r=>r.ok?r.json():Promise.reject(r)).then(d=>showApp(d.user)).catch(r=>showLogin(r&&r.status===404?'The sign-in service is not available on this address.':''));
+  $('#show').addEventListener('click',()=>{const p=$('#p');p.type=p.type==='password'?'text':'password';$('#show').textContent=p.type==='password'?'Show':'Hide'});
+  $('#lf').addEventListener('submit',e=>{e.preventDefault();const b=$('#go');b.disabled=true;err.textContent='';
+    api('login',{method:'POST',body:JSON.stringify({username:$('#u').value,password:$('#p').value})}).then(r=>r.json().then(d=>({s:r.status,d}))).then(({s,d})=>{
+      if(s===200){$('#p').value='';showApp(d.user)}else err.textContent=s===401?'That user name or password is not correct.':s===503?'Admin sign-in has not been set up on the server yet.':'Could not sign in. Please try again.'})
+      .catch(()=>{err.textContent='Could not reach the server. Check your connection and try again.'}).finally(()=>{b.disabled=false})});
+  $('#out').addEventListener('click',()=>{api('session',{method:'DELETE'}).finally(()=>{location.hash='';showLogin('You have signed out.')})});
+
+  $('#n-reviews').textContent=R.length;$('#n-projects').textContent=P.length;$('#n-services').textContent=A.services.length;$('#n-blog').textContent=A.posts.length;
+  const top=(t,s,btn)=>`<div class="top"><div style="display:flex;gap:12px;align-items:center"><button class="menu" id="menu" aria-label="Menu">☰</button><div><h1>${t}</h1><p>${s}</p></div></div>${btn||''}</div>`;
+  const RO='<div class="note"><b>View only for now.</b> This panel shows what is on the website today. Adding, editing and deleting from here needs a database connected to the site; until then, changes are made by your web team.</div>';
+  const stars=n=>'<span class="stars" aria-label="'+n+' out of 5">'+'★'.repeat(n)+'</span>';
+  const V={
+    dash(){return top('Dashboard','Welcome back. Here is what is on the site today.','<a class="ghost" href="../index.html" target="_blank" rel="noopener">View website ↗</a>')+
+      `<div class="tiles"><button class="tile" data-v="leads"><span>Enquiries</span><b>0</b><small>Not connected yet</small></button>
+       <button class="tile" data-v="reviews"><span>Google rating</span><b>${esc(RM.rating||C.googleRating||'–')}</b><small>from ${esc(RM.count||C.googleReviewCount||0)} reviews</small></button>
+       <button class="tile" data-v="reviews"><span>Reviews shown</span><b>${R.length}</b><small>cards on the site</small></button>
+       <button class="tile" data-v="projects"><span>Projects</span><b>${P.length}</b><small>${P.reduce((a,p)=>a+p.images.length,0)} images</small></button>
+       <button class="tile" data-v="services"><span>Services</span><b>${A.services.length}</b><small>individual pages</small></button>
+       <button class="tile" data-v="blog"><span>Blog articles</span><b>${A.posts.length}</b><small>published</small></button></div>`+
+      `<div class="card"><div class="card-h"><h2>Latest reviews</h2><button class="ghost" data-v="reviews">See all</button></div><div class="tw"><table><thead><tr><th>Customer</th><th>Rating</th><th>Date</th><th>Review</th></tr></thead><tbody>${R.slice(0,5).map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${stars(r.rating)}</td><td>${esc(r.when)}</td><td class="t"><span class="clip">${esc(r.text)}</span></td></tr>`).join('')}</tbody></table></div></div>`},
+    leads(){return top('Enquiries','Messages from the lead popup and the contact form.')+
+      `<div class="card"><div class="empty"><h3>Enquiries are not being recorded yet</h3><p>The popup and contact form currently open the visitor's email app addressed to ${esc(C.email||'your inbox')}, so enquiries arrive by email and nothing is stored here. Once a database is connected, every enquiry will be listed on this page with name, phone, project type, location, budget and date, and you will be able to mark each one as contacted.</p></div></div>`},
+    reviews(){return top('Reviews',`${R.length} review cards on the site · Google rating ${esc(RM.rating||'')} from ${esc(RM.count||'')} reviews${RM.asOf?' (as of '+esc(RM.asOf)+')':''}`,C.googleReviewsUrl?`<a class="ghost" href="${esc(C.googleReviewsUrl)}" target="_blank" rel="noopener">Open Google listing ↗</a>`:'')+RO+
+      `<div class="card"><div class="card-h"><h2>All reviews</h2><div class="tools"><input type="search" id="rq" placeholder="Search name or text"><select id="rs"><option value="">All ratings</option><option value="5">5 stars</option><option value="4">4 stars</option></select></div></div>
+       <div class="tw"><table><thead><tr><th>Customer</th><th>Profile</th><th>Rating</th><th>Date</th><th>Review</th><th></th></tr></thead><tbody id="rb"></tbody></table></div><div class="empty" id="re" hidden><p>No reviews match.</p></div></div>`},
+    projects(){return top('Projects',`${P.length} projects in the gallery`,'<a class="ghost" href="../projects.html" target="_blank" rel="noopener">View page ↗</a>')+RO+
+      `<div class="card"><div class="grid">${P.map(p=>`<a class="pc" href="../projects.html" target="_blank" rel="noopener"><img loading="lazy" src="../${esc(p.images[0].thumb)}" alt=""><div><b>${esc(p.title)}</b><small>${esc(p.place)} · ${p.images.length} images</small></div></a>`).join('')}</div></div>`},
+    services(){return top('Services',`${A.services.length} service pages`,'<a class="ghost" href="../services.html" target="_blank" rel="noopener">View page ↗</a>')+RO+
+      `<div class="card"><div class="tw"><table><thead><tr><th></th><th>Service</th><th>Summary</th><th>Included</th><th>Images</th><th></th></tr></thead><tbody>${A.services.map(s=>`<tr><td><img class="thumb" loading="lazy" src="../assets/projects/${esc(s.img)}" alt=""></td><td><b>${esc(s.title)}</b></td><td class="t">${esc(s.tag)}</td><td>${s.items} points</td><td>${s.images}</td><td><a class="lnk" href="../services/${esc(s.slug)}.html" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('')}</tbody></table></div></div>`},
+    blog(){return top('Blog',`${A.posts.length} published articles`,'<a class="ghost" href="../blog/index.html" target="_blank" rel="noopener">View blog ↗</a>')+RO+
+      `<div class="card"><div class="tw"><table><thead><tr><th></th><th>Title</th><th>Category</th><th>Length</th><th>Status</th><th></th></tr></thead><tbody>${A.posts.map(p=>`<tr><td><img class="thumb" loading="lazy" src="../${esc(p.img)}" alt=""></td><td><b>${esc(p.title)}</b></td><td><span class="pill">${esc(p.cat)}</span></td><td>${p.words} words</td><td><span class="pill g">Published</span></td><td><a class="lnk" href="../blog/${esc(p.slug)}.html" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join('')}</tbody></table></div></div>`},
+    settings(){const row=(k,v,href)=>`<dt>${k}</dt><dd>${v?(href?`<a class="lnk" href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)):'<span style="opacity:.5">Not set</span>'}</dd>`;
+      return top('Settings','Contact details and links shown across the website.')+RO+
+      `<div class="card"><div class="card-h"><h2>Contact details</h2></div><dl class="set">${row('Phone',C.phone)}${row('Email',C.email)}${row('WhatsApp',C.whatsapp)}${row('Studio address',C.address)}</dl></div>
+       <div class="card"><div class="card-h"><h2>Links</h2></div><dl class="set">${row('Google listing',C.googleReviewsUrl,C.googleReviewsUrl)}${row('Instagram',C.instagram,C.instagram)}${row('Facebook',C.facebook,C.facebook)}${row('YouTube',C.youtube,C.youtube)}</dl></div>
+       <div class="card"><div class="card-h"><h2>Admin access</h2></div><dl class="set">${row('Signed in as',$('#who').textContent)}${row('Session','Signs out automatically after 8 hours')}${row('Password','Stored on the server as a one-way hash; ask your web team to change it')}</dl></div>`}
+  };
+  function go(v){if(!V[v])v='dash';$('#view').innerHTML=V[v]();$$('.side .nb[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));app.classList.remove('open');history.replaceState(null,'','#'+v);scrollTo(0,0);if(v==='reviews')reviews()}
+  function reviews(){const draw=()=>{const q=$('#rq').value.trim().toLowerCase(),s=$('#rs').value;const rows=R.filter(r=>(!s||String(r.rating)===s)&&(!q||(r.name+' '+r.text).toLowerCase().includes(q)));
+      $('#rb').innerHTML=rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.info||'')}</td><td>${stars(r.rating)}</td><td>${esc(r.when)}</td><td class="t"><span class="clip" title="${esc(r.text)}">${esc(r.text)}</span></td><td>${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Google ↗</a>`:''}</td></tr>`).join('');$('#re').hidden=rows.length>0};
+    $('#rq').addEventListener('input',draw);$('#rs').addEventListener('change',draw);draw()}
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){go(b.dataset.v);return}if(e.target.closest('#menu')){app.classList.toggle('open');return}if(app.classList.contains('open')&&!e.target.closest('.side'))app.classList.remove('open')});
+})();
+</script></body></html>
