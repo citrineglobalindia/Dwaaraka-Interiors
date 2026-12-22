@@ -194,3 +194,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .ct-trust{flex-wrap:nowrap}.ct-trust li{padding:0 clamp(8px,1.2vw,20px);white-space:nowrap;font-size:clamp(12.5px,1vw,14.5px)}.ct-trust svg{width:22px;height:22px;flex:none}
 .ct::before{background:linear-gradient(90deg,rgba(23,14,8,.92) 0%,rgba(23,14,8,.78) 40%,rgba(23,14,8,.38) 100%)}
 @media(max-width:560px){.ct-fields{grid-template-columns:minmax(0,1fr)}.ct-trust{flex-wrap:wrap}}
+
+/* Home: contact call-to-action band (full form lives on contact.html) */
+.ct-band{text-align:center;padding:clamp(80px,12vh,130px) 0}.ct-band::before{background:rgba(23,14,8,.8)}.ct-band .eyebrow{justify-content:center}.ct-band .lead{margin:0 auto;max-width:620px}
+.band-row{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:30px}.band-row .ct-btn{width:auto;margin:0;padding:17px 34px;text-decoration:none;display:inline-block}
+.band-link{color:var(--cream);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(240,160,32,.6);padding-bottom:2px}.band-link:hover{color:var(--amber)}
+.ct>.wrap,.svc-sec .wrap{max-width:1440px;padding-left:clamp(18px,6vw,100px);padding-right:clamp(18px,6vw,100px);box-sizing:border-box}

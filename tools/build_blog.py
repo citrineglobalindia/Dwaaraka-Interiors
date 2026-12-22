@@ -43,14 +43,12 @@ HEAD = lambda title, desc, url, img, extra="": f'''<!DOCTYPE html>
 <meta property="og:site_name" content="Dwaaraka Interiors"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{img}">
-{extra}<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/blog.css"></head>
+{extra}<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/blog.css"><link rel="stylesheet" href="../css/pages.css"></head>
 <body><div class="prog" id="prog"></div>
-<header class="bnav"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a>
-<nav><a href="../index.html">Home</a><a href="../index.html#about">About Us</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#testimonials">Reviews</a><a href="index.html" class="on">Blog</a><a href="../index.html#contact">Contact Us</a></nav>
-<a class="cta" href="../index.html#contact">Free Consultation →</a></header>
+<header class="bnav"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><nav><a href="../index.html">Home</a><a href="../index.html#about">About Us</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#testimonials">Reviews</a><a href="../blog/index.html" class="on">Blog</a><a href="../contact.html">Contact Us</a></nav><a class="cta" href="../contact.html">Free Consultation →</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 '''
-FOOT = '''<footer class="bfoot"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><p>Interiors that reflect your lifestyle. Bengaluru.</p><a href="../index.html#contact">Get in touch →</a><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
-<script src="../js/config.js"></script><script src="../js/blog.js"></script></body></html>'''
+FOOT = '''<footer class="bfoot"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><p>Interiors that reflect your lifestyle. Bengaluru.</p><a href="../contact.html">Get in touch →</a><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
+<script src="../js/config.js"></script><script src="../js/blog.js"></script><script src="../js/nav.js"></script></body></html>'''
 
 def card(p, pre="", cls="pcard"):
     return (f'<a class="{cls}" href="{pre}{p["slug"]}.html" data-cat="{e(p["cat"])}" data-text="{e((p["title"]+" "+p["desc"]+" "+p["cat"]).lower())}">'
@@ -89,7 +87,7 @@ for i, p in enumerate(posts):
 <article class="abody" id="article" data-title="{e(p["title"])}" data-desc="{e(p["desc"])}">
 {body}
 <div class="aend"><p>Found this useful? Share it with someone planning their home.</p>{share_bar("end")}</div>
-<div class="acta"><div><b>Planning your interiors?</b><p>Tell us about your space and we will arrange a free consultation.</p></div><a class="cta" href="../index.html#contact">Get a Free Consultation →</a></div>
+<div class="acta"><div><b>Planning your interiors?</b><p>Tell us about your space and we will arrange a free consultation.</p></div><a class="cta" href="../contact.html">Get a Free Consultation →</a></div>
 <nav class="pn"><a href="{prv["slug"]}.html"><small>← Previous</small><b>{e(prv["title"])}</b></a><a href="{nxt["slug"]}.html"><small>Next →</small><b>{e(nxt["title"])}</b></a></nav>
 </article></div>
 <section class="more"><h2>Keep <em>reading</em></h2><div class="pgrid">{"".join(card(q) for q in rel)}</div></section>
@@ -139,6 +137,6 @@ block = ('<div class="blog-grid stagger">\n' + "".join(
     for p in posts[:3]) + '  </div>\n  <div class="blog-all reveal"><a class="btn-line" href="blog/index.html">View all articles →</a></div>\n')
 home = re.sub(r"<!--BLOG-HOME-->.*?<!--/BLOG-HOME-->", lambda m: "<!--BLOG-HOME-->" + block + "<!--/BLOG-HOME-->", home, flags=re.S)
 open(os.path.join(ROOT, "index.html"), "w").write(home)
-sm = "\n".join(f"  <url><loc>{u}</loc></url>" for u in [SITE_URL + "/", SITE_URL + "/blog/"] + [f"{SITE_URL}/blog/{p['slug']}.html" for p in posts])
+sm = "\n".join(f"  <url><loc>{u}</loc></url>" for u in [SITE_URL + "/", SITE_URL + "/contact.html", SITE_URL + "/blog/"] + [f"{SITE_URL}/blog/{p['slug']}.html" for p in posts])
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}\n</urlset>\n')
 print("built", len(posts), "posts")
