@@ -276,3 +276,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .sp-flow b{display:block;font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin-bottom:8px;color:var(--c)}.sp-fd{display:block;font-size:15px;line-height:1.55;opacity:.88}
 @media(max-width:900px){.sp-flow{grid-template-columns:1fr 1fr}.sp-flow::before{display:none}}
 @media(max-width:520px){.sp-flow{grid-template-columns:1fr}}
+
+/* compact "How it works" */
+.sp-how{padding:clamp(20px,2.6vw,34px) clamp(20px,3vw,40px);border-radius:24px}
+.sp-how-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px;margin-bottom:clamp(16px,2vw,22px)}.sp-how h2{font-size:clamp(26px,2.5vw,36px);margin:0}
+.sp-flow::before{display:none}
+.sp-flow li{padding:16px 18px 18px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;border-radius:16px}
+.sp-n{position:static;width:34px;height:34px;font-size:16px;box-shadow:none}
+.sp-fi{position:static;line-height:0}.sp-fi svg{width:24px;height:24px}
+.sp-flow b{margin:0;font-size:23px;grid-column:2;grid-row:1}.sp-n{grid-column:1;grid-row:1}.sp-fi{grid-column:3;grid-row:1}
+.sp-fd{grid-column:1/-1;font-size:14.5px;line-height:1.5}
+/* numbers: upright lining figures everywhere (no old-style or italic numerals) */
+*,*::before,*::after{font-variant-numeric:lining-nums!important}
+.step::before{font-style:normal;font-weight:600;font-size:30px}
