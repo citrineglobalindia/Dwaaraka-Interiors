@@ -19,3 +19,8 @@
 .social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,239,228,.3);display:grid;place-items:center;color:var(--cream);opacity:1;transition:background .25s,border-color .25s,color .25s,transform .25s}
 .social a:hover,.social a:focus-visible{background:var(--amber2);border-color:var(--amber2);color:#fff;transform:translateY(-3px)}
 .social svg{width:19px;height:19px;fill:currentColor}
+
+/* smooth scrolling + reveal on inner pages */
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+.bh-feat.rv{transform:translateY(30px)}.bh-feat.rv.in{transform:none}

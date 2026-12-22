@@ -11,11 +11,8 @@
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // smooth, weighted page scrolling (mouse wheel and trackpad); touch devices keep their native momentum
-  let lenis=null;
-  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.25,easing:t=>1-Math.pow(1-t,4),smoothWheel:true,wheelMultiplier:.9});window.__lenis=lenis;
-    const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
-  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const t=document.querySelector(id);if(!t)return;
-    e.preventDefault();if(lenis)lenis.scrollTo(t,{offset:id==='#top'?0:-64,duration:1.6});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+  // smooth scrolling and in-page links are set up in js/smooth.js
+  const lenis=window.__lenis||null;
 
   // reveal on scroll, with children of .stagger groups following one another
   document.querySelectorAll('h2.reveal').forEach(h=>{h.innerHTML='<span class="ln">'+h.innerHTML+'</span>'});
