@@ -297,3 +297,5 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .vh-v{position:absolute;inset:-6% 0 0 0;width:100%;height:112%;object-fit:cover;will-change:transform;transform-origin:50% 40%}
 .vh-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,9,5,.55) 0%,rgba(15,9,5,.12) 34%,rgba(15,9,5,.2) 62%,rgba(15,9,5,.82) 100%);pointer-events:none}
 #hero.vhero #head,#hero.vhero #svc{will-change:transform,opacity}
+
+.grev-h img.av.ph{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(240,160,32,.5)}

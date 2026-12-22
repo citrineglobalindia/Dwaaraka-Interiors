@@ -89,12 +89,18 @@
   // with the copy cached in this browser, and give up waiting after a moment so the page never hangs.
   function load(){if(isAdmin)return Promise.resolve({});var c=Store.cached(),f=Store.fetchPublic().catch(function(){return null});
     var wait=function(ms){return new Promise(function(r){setTimeout(function(){r(null)},ms)})};
-    return Promise.race([f,wait(c?700:1800)]).then(function(n){return n||c||{}})}
+    return Promise.race([f,wait(c?700:1800)]).then(function(n){
+      if(!n&&c)f.then(function(late){   // the server answered late: if what it has differs from the cached copy shown, reload once
+        try{if(late&&JSON.stringify(late)!==JSON.stringify(c)&&!sessionStorage.getItem('dw_rl')){sessionStorage.setItem('dw_rl','1');location.reload()}}catch(e){}});
+      else{try{sessionStorage.removeItem('dw_rl')}catch(e){}}
+      return n||c||{}})}
   window.DW_CMS_READY=Promise.all([load(),dom]).then(function(a){var c=walk(a[0]||{});window.DW_CONTENT=c;
     try{
       if(c.config)window.DW_CONFIG=Object.assign({},window.DW_CONFIG||{},c.config);
       if(Array.isArray(c.projects))window.DW_PROJECTS=c.projects;
-      if(Array.isArray(c.reviews))window.DW_REVIEWS=c.reviews.filter(function(r){return !r.hidden});
+      var mode=c.reviewMode||'google',gr=(Array.isArray(c.reviews)?c.reviews:(window.DW_REVIEWS||[])).filter(function(r){return !r.hidden});
+      var own=(c.customReviews||[]).filter(function(r){return !r.hidden&&r.name&&r.text}).map(function(r){return {name:r.name,info:r.location||'',rating:r.rating||5,when:'',text:r.text,photo:r.photo||'',url:'',own:true}});
+      window.DW_REVIEW_MODE=mode;window.DW_REVIEWS=mode==='custom'?own:mode==='both'?own.concat(gr):gr;
       if(c.reviewMeta)window.DW_REVIEW_META=Object.assign({},window.DW_REVIEW_META||{},c.reviewMeta);
       window.DW_POPUP=c.popup||{};
       if(!isAdmin){applyDom(c);videoHero(c.hero||{});tags(c.tracking);listen()}

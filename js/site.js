@@ -52,7 +52,7 @@
   if(RV.length){const q=$('#quotes'),full=!hero,step=full?12:6;let shown=0;
     const star='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/></svg>';
     const card=v=>{const long=v.text.length>320,f=el('figure','grev');
-      f.innerHTML=`<div class="grev-h"><span class="av">${esc(v.name.charAt(0).toUpperCase())}</span><div><b class="gn">${esc(v.name)}</b><small>${esc(v.info||'Google review')}</small></div></div><div class="grow"><span class="st-f st-s" role="img" aria-label="${v.rating} out of 5 stars">${star.repeat(v.rating)}</span><small>${esc(v.when)}</small></div><p${long?' class="clamp"':''}>${esc(v.text)}</p><div class="gfoot">${long?'<button type="button" class="more-b">Read more</button>':'<span></span>'}${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">View on Google ↗</a>`:''}</div>`;
+      f.innerHTML=`<div class="grev-h">${v.photo?`<img class="av ph" src="${esc(v.photo)}" alt="" loading="lazy">`:`<span class="av">${esc(v.name.charAt(0).toUpperCase())}</span>`}<div><b class="gn">${esc(v.name)}</b><small>${esc(v.info||(v.own?'':'Google review'))}</small></div></div><div class="grow"><span class="st-f st-s" role="img" aria-label="${v.rating} out of 5 stars">${star.repeat(v.rating)}</span><small>${esc(v.when)}</small></div><p${long?' class="clamp"':''}>${esc(v.text)}</p><div class="gfoot">${long?'<button type="button" class="more-b">Read more</button>':'<span></span>'}${v.url?`<a href="${esc(v.url)}" target="_blank" rel="noopener">View on Google ↗</a>`:''}</div>`;
       const mb=f.querySelector('.more-b');if(mb)mb.addEventListener('click',()=>{f.querySelector('p').classList.remove('clamp');mb.remove()});return f};
     const more=el('div','gmore');
     const add=()=>{RV.slice(shown,shown+step).forEach(v=>q.appendChild(card(v)));shown=Math.min(RV.length,shown+step);
@@ -60,7 +60,8 @@
       const bt=more.querySelector('button');if(bt)bt.addEventListener('click',()=>{add();if(lenis)lenis.resize()})};
     add();$('#quotes-wrap').appendChild(more)}
   else $('#quotes-wrap').hidden=true;
-  if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl;
+  if(window.DW_REVIEW_MODE==='custom'){$('#greview').hidden=true}
+  else if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl;
     const starSvg='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg>';
     const stars=n=>{const p=Math.max(0,Math.min(100,n/5*100));return `<span class="st"><span class="st-b">${starSvg.repeat(5)}</span><span class="st-f" style="width:${p}%">${starSvg.repeat(5)}</span></span>`};
     const summary=(r,n,live)=>{if(!r){$('.gscore').hidden=true;return}$('#g-rating').textContent=Number(r).toFixed(1);$('#g-stars').innerHTML=stars(r);$('#g-stars').setAttribute('aria-label',Number(r).toFixed(1)+' out of 5 stars');

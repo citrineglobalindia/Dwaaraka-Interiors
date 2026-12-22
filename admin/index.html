@@ -105,6 +105,21 @@ dl.set{margin:0;padding:6px 20px 18px;display:grid;grid-template-columns:190px 1
 .main{zoom:.88}.app{grid-template-columns:218px minmax(0,1fr)}.side{padding:18px 12px}.side .logo{padding:2px 8px 14px}.side .logo b{font-size:19px}.nb{font-size:13.5px;padding:8px 10px;gap:10px}.nb svg{width:17px;height:17px}.side small{font-size:10px;padding:10px 10px 4px}
 .top h1{font-size:clamp(24px,2.4vw,32px)}.card-h h2{font-size:21px}.who b{font-size:13.5px}
 @media(max-width:860px){.app{grid-template-columns:1fr}.main{zoom:.94}}
+
+/* testimonials: source choice, own testimonials, round photo editor */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 20px 22px}.modes label{cursor:pointer;display:block}.modes input{position:absolute;opacity:0}
+.modes span{display:block;height:100%;border:2px solid rgba(42,31,24,.14);border-radius:14px;padding:14px 16px;transition:.2s}.modes b{display:block;font-size:15px}.modes small{display:block;font-size:12.5px;opacity:.7;margin-top:4px;line-height:1.45}
+.modes input:checked+span{border-color:var(--amber2);background:#fff7e8;box-shadow:0 0 0 3px rgba(201,133,26,.15)}.modes input:focus-visible+span{outline:2px solid var(--amber2)}
+.seg em{font-style:normal;font-size:11.5px;background:rgba(42,31,24,.1);border-radius:999px;padding:1px 7px;margin-left:4px}.seg button.on em{background:rgba(255,255,255,.22)}.btn.sm{padding:9px 16px;font-size:13.5px}
+img.av.ph{object-fit:cover;border:2px solid rgba(201,133,26,.5)}
+.phf{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.phf-p{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#efe6d6;display:grid;place-items:center;font-size:12px;border:3px solid #fff;box-shadow:0 0 0 2px rgba(201,133,26,.5)}.phf-p img{width:100%;height:100%;object-fit:cover}.phf small{flex-basis:100%;margin:0}
+.crop{position:fixed;inset:0;z-index:80;background:rgba(15,9,5,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.crop-b{background:#fff;border-radius:20px;padding:22px 24px;width:min(400px,100%);box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center}.crop-b h3{font:600 26px/1.1 var(--serif);margin:0 0 4px}.crop-b p{margin:0 0 14px;font-size:13.5px;opacity:.7}
+.crop-s{position:relative;width:min(300px,100%);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden;background:#111;touch-action:none}.crop-s canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}.crop-s canvas:active{cursor:grabbing}
+.crop-s i{position:absolute;inset:0;pointer-events:none;border-radius:50%;box-shadow:0 0 0 999px rgba(15,9,5,.6),inset 0 0 0 2px #fff}
+.crop-c{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:14px;font-size:13px;font-weight:600;flex-wrap:wrap}.crop-c input{flex:1;min-width:120px;accent-color:#a8731c}.crop-c button[data-z]{width:30px;height:30px;border-radius:50%;border:1px solid rgba(42,31,24,.25);background:#fff;font-size:17px;line-height:1}
+.crop-f{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+@media(max-width:700px){.modes{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="login" id="login" hidden>

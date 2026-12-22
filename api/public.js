@@ -9,7 +9,8 @@ module.exports = async (req, res) => {
   try {
     if (a === "content" && req.method === "GET") {
       const data = await db.rpc("cms_get");
-      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=300");
+      res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");            // browsers always ask again
+      res.setHeader("Vercel-CDN-Cache-Control", "s-maxage=20, stale-while-revalidate=120"); // the CDN answers quickly and refreshes in the background
       res.status(200).json(data || {}); return;
     }
     if (a === "img" && req.method === "GET") {
