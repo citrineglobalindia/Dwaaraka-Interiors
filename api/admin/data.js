@@ -1,6 +1,6 @@
 // Admin data endpoint. Requires a signed-in admin session (cookie); talks to the database with the server secret.
 const A = require("../../lib/admin-auth"), db = require("../../lib/db");
-const ALLOWED = new Set(["content_get", "content_set", "media_put", "media_delete", "leads_list", "lead_update", "lead_delete", "events_list", "events_clear"]);
+const ALLOWED = new Set(["content_get", "content_set", "media_put", "media_delete", "leads_list", "lead_add", "lead_update", "lead_delete", "events_list", "events_clear"]);
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") { res.status(405).json({ error: "method" }); return; }
