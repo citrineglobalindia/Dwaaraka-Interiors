@@ -17,9 +17,14 @@
     document.addEventListener('click',e=>{if(!e.target.closest('.fld.ms'))openP(false)});addEventListener('keydown',e=>{if(e.key==='Escape')openP(false)})}
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
     if(!d.need){note.textContent='Please select at least one project type.';return}
-    if(window.DWSaveLead)DWSaveLead({form:'Contact form',name:d.name,phone:'+91 '+d.phone,email:d.email,need:d.need,location:d.location,budget:d.budget,message:d.message});
-    const msg=`Enquiry from the website\nName: ${d.name}\nPhone: +91 ${d.phone}\nEmail: ${d.email||'-'}\nProject type: ${d.need}\nLocation: ${d.location||'-'}\nBudget: ${d.budget||'-'}\n\n${d.message||''}`;
-    if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
-    else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
-    else note.textContent='The enquiry form is not connected yet.'});
+    const btn=f.querySelector('.ct-btn'),lead={form:'Contact form',name:d.name,phone:'+91 '+d.phone,email:d.email,need:d.need,location:d.location,budget:d.budget,message:d.message};
+    const fallback=()=>{const msg=`Enquiry from the website\nName: ${d.name}\nPhone: +91 ${d.phone}\nEmail: ${d.email||'-'}\nProject type: ${d.need}\nLocation: ${d.location||'-'}\nBudget: ${d.budget||'-'}\n\n${d.message||''}`;
+      if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
+      else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
+    else note.textContent='Please call us on '+(C.phone||'our studio number')+'.'};
+    if(!window.DWSaveLead)return fallback();
+    btn.disabled=true;note.textContent='Sending…';
+    DWSaveLead(lead).then(ok=>{btn.disabled=false;if(!ok)return fallback();f.reset();const mb=$('#ms-btn');if(mb){mb.textContent='Select project type';$('#f-need').value='';document.querySelectorAll('#ms-panel input').forEach(x=>x.checked=false)}
+      note.innerHTML='<b>Thank you, '+esc(lead.name)+'.</b> We have received your enquiry and will call you shortly.'})});
+
 });

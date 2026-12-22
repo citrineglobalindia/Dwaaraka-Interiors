@@ -19,7 +19,8 @@ Testimonials and the Google reviews block stay hidden until real content is adde
 - To change the password: `node tools/admin-hash.js "<new password>"`, put the output in `ADMIN_PASS_HASH` in Vercel, and redeploy.
 - The panel is view-only until a database is connected. `python3 tools/build_admin.py` refreshes its blog and services lists.
 
-## Content management (preview mode)
-- `js/cms.js` is the content layer. `DWStore` inside it currently keeps admin edits, uploaded images, enquiries and visit events in the browser (IndexedDB). Connecting a database means replacing the functions in `DWStore` with API calls; the admin panel (`admin/app.js`) and the site do not change.
+## Content management, enquiries and analytics
+- Database: Supabase project `cqsrbaazvzrjlvawhgge` (organization "Dwaaraka Interiors"). Tables `cms_content`, `cms_media`, `leads`, `events` are locked with row level security and no policies; all access is through the database functions `cms_get`, `cms_media_get`, `lead_add`, `event_add` and `admin_call` (the last one needs the server secret).
+- Server: `api/public.js` (published content, images, enquiries, visit events) and `api/admin/data.js` (signed-in admin only). Vercel environment variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CMS_DB_SECRET`.
+- Browser: `js/cms.js` applies published content on every page and records visits; `admin/app.js` is the admin panel.
 - Editable text is marked in the HTML with `data-cms`, `data-cms-html`, `data-cms-list` and `data-cms-src` attributes.
-- Home header mode (3D scroll or video with parallax), popup settings, gallery, testimonials, contact details and marketing tag IDs are all read from the same store.

@@ -1,30 +1,31 @@
 // Content layer for the website and the admin panel.
-//  - DWStore keeps admin edits, uploaded images, enquiries and visit events. For now it stores them in THIS browser
-//    (IndexedDB), so edits made in /admin/ can be previewed on the site from the same browser. When a database is
-//    connected, only the functions inside DWStore change; everything else stays as it is.
+//  - DWStore reads and writes admin edits, uploaded images, enquiries and visit events in the database, through
+//    /api/public (website) and /api/admin/data (signed-in admin).
 //  - On every page this file applies saved edits (texts, images, contact details, header mode, popup settings),
 //    loads marketing tags, and records visits and button clicks for the Analytics page.
 (function(){
-  var DB='dw_cms',dbp=null;
-  function db(){if(dbp)return dbp;dbp=new Promise(function(res,rej){var r;try{r=indexedDB.open(DB,1)}catch(e){return rej(e)}
-      r.onupgradeneeded=function(){var d=r.result;['kv','media'].forEach(function(s){if(!d.objectStoreNames.contains(s))d.createObjectStore(s)});
-        ['leads','events'].forEach(function(s){if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:'id',autoIncrement:true})})};
-      r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}});return dbp}
-  function tx(store,mode,fn){return db().then(function(d){return new Promise(function(res,rej){var t=d.transaction(store,mode),o=t.objectStore(store),q=fn(o);
-      t.oncomplete=function(){res(q&&q.result)};t.onerror=function(){rej(t.error)}})})}
-  var urls={};
+  var ADMIN_API='/api/admin/data',PUB='/api/public?a=',LS='dw_content_v1';
+  function adm(action,payload){return fetch(ADMIN_API,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action,payload:payload||{}})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok){var e=new Error(d&&d.error||'failed');e.status=r.status;throw e}return d.data})})}
+  function post(a,obj){var body=JSON.stringify(obj);try{if(a==='track'&&navigator.sendBeacon&&navigator.sendBeacon(PUB+a,new Blob([body],{type:'application/json'})))return Promise.resolve(true)}catch(e){}
+    return fetch(PUB+a,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).then(function(r){return r.ok})}
+  function b64(blob){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(String(f.result).split(',')[1])};f.onerror=rej;f.readAsDataURL(blob)})}
   var Store={
-    getContent:function(){return tx('kv','readonly',function(o){return o.get('content')}).then(function(v){return v||{}}).catch(function(){return {}})},
-    setContent:function(c){return tx('kv','readwrite',function(o){return o.put(c,'content')})},
-    putMedia:function(blob){var id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);return tx('media','readwrite',function(o){return o.put(blob,id)}).then(function(){return 'idb:'+id})},
-    mediaURL:function(ref){if(!ref||String(ref).indexOf('idb:')!==0)return Promise.resolve(ref||'');var id=ref.slice(4);if(urls[id])return Promise.resolve(urls[id]);
-      return tx('media','readonly',function(o){return o.get(id)}).then(function(b){return b?(urls[id]=URL.createObjectURL(b)):''}).catch(function(){return ''})},
-    add:function(store,rec){return tx(store,'readwrite',function(o){return o.add(rec)})},
-    put:function(store,rec){return tx(store,'readwrite',function(o){return o.put(rec)})},
-    del:function(store,id){return tx(store,'readwrite',function(o){return o.delete(id)})},
-    all:function(store){return tx(store,'readonly',function(o){return o.getAll()}).then(function(v){return v||[]}).catch(function(){return []})},
-    clear:function(store){return tx(store,'readwrite',function(o){return o.clear()})},
-    preview:true   // true while data lives in this browser only
+    // website: the published content (cached in the browser so pages open without waiting)
+    cached:function(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}},
+    fetchPublic:function(){return fetch(PUB+'content').then(function(r){return r.ok?r.json():Promise.reject()}).then(function(c){try{localStorage.setItem(LS,JSON.stringify(c||{}))}catch(e){}return c||{}})},
+    // admin
+    getContent:function(){return adm('content_get')},
+    setContent:function(c){return adm('content_set',{data:c}).then(function(){try{localStorage.setItem(LS,JSON.stringify(c))}catch(e){}})},
+    putMedia:function(blob){return b64(blob).then(function(d){return adm('media_put',{mime:blob.type||'image/webp',b64:d})}).then(function(r){return 'media:'+r.id})},
+    mediaURL:function(ref){return Promise.resolve(Store.url(ref))},
+    url:function(ref){return ref&&String(ref).indexOf('media:')===0?PUB+'img&id='+ref.slice(6):(ref||'')},
+    all:function(store){return adm(store==='leads'?'leads_list':'events_list',store==='events'?{days:400}:{})},
+    put:function(store,rec){return adm('lead_update',{id:rec.id,status:rec.status,notes:rec.notes})},
+    del:function(store,id){return adm('lead_delete',{id:id})},
+    clear:function(store){return adm('events_clear')},
+    add:function(store,rec){return post(store==='leads'?'lead':'track',rec)},
+    preview:false
   };
   window.DWStore=Store;
 
@@ -41,17 +42,14 @@
   }catch(e){}
   ctx.dev=innerWidth<700?'Mobile':innerWidth<1100?'Tablet':'Desktop';
   function track(type,label){if(isAdmin)return;var ev={t:Date.now(),type:type,label:label||'',path:location.pathname.replace(/index\.html$/,''),src:ctx.src||'',med:ctx.med||'',camp:ctx.camp||'',ref:ctx.ref||'',dev:ctx.dev,vid:ctx.vid,sid:ctx.sid};
-    Store.add('events',ev).catch(function(){});
+    try{if(!navigator.webdriver||window.DW_TEST)Store.add('events',ev).catch(function(){})}catch(e){}
     try{if(window.gtag&&type!=='pageview')gtag('event',type,{event_label:label||''});if(window.fbq&&type==='lead')fbq('track','Lead')}catch(e){}}
   window.DWTrack=track;
   window.DWSaveLead=function(lead){lead=Object.assign({t:Date.now(),status:'New',notes:'',page:location.pathname.replace(/index\.html$/,''),src:ctx.src||'',med:ctx.med||'',camp:ctx.camp||'',ref:ctx.ref||'',dev:ctx.dev},lead);
-    track('lead',lead.form||'');try{if(window.gtag)gtag('event','generate_lead',{form:lead.form||''})}catch(e){}return Store.add('leads',lead).catch(function(){})};
+    return Store.add('leads',lead).then(function(ok){if(ok){track('lead',lead.form||'');try{if(window.gtag)gtag('event','generate_lead',{form:lead.form||''})}catch(e){}}return !!ok}).catch(function(){return false})};
 
   // ---- apply saved content ----
-  function walk(v){if(typeof v==='string')return v.indexOf('idb:')===0?Store.mediaURL(v):Promise.resolve(v);
-    if(Array.isArray(v))return Promise.all(v.map(walk));
-    if(v&&typeof v==='object'){var ks=Object.keys(v);return Promise.all(ks.map(function(k){return walk(v[k])})).then(function(a){var o={};ks.forEach(function(k,i){o[k]=a[i]});return o})}
-    return Promise.resolve(v)}
+  function walk(v){if(typeof v==='string')return Store.url(v);if(Array.isArray(v))return v.map(walk);if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[k]=walk(v[k])});return o}return v}
   function has(v){return v!==undefined&&v!==null&&v!==''}
   function tags(t){if(!t||isAdmin)return;var add=function(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)},run=function(code){var s=document.createElement('script');s.text=code;document.head.appendChild(s)};
     var ok=function(v,re){return has(v)&&re.test(String(v).trim())};
@@ -87,7 +85,12 @@
     var marks={50:false,90:false};addEventListener('scroll',function(){var d=document.documentElement,p=(scrollY+innerHeight)/Math.max(1,d.scrollHeight)*100;[50,90].forEach(function(m){if(!marks[m]&&p>=m){marks[m]=true;track('scroll_'+m)}})},{passive:true})}
 
   var dom=new Promise(function(r){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',r);else r()});
-  window.DW_CMS_READY=Promise.all([Store.getContent().then(walk),dom]).then(function(a){var c=a[0]||{};window.DW_CONTENT=c;
+  // Published content: ask the server (answers come from the CDN, so this is normally quick). If it is slow, start
+  // with the copy cached in this browser, and give up waiting after a moment so the page never hangs.
+  function load(){if(isAdmin)return Promise.resolve({});var c=Store.cached(),f=Store.fetchPublic().catch(function(){return null});
+    var wait=function(ms){return new Promise(function(r){setTimeout(function(){r(null)},ms)})};
+    return Promise.race([f,wait(c?700:1800)]).then(function(n){return n||c||{}})}
+  window.DW_CMS_READY=Promise.all([load(),dom]).then(function(a){var c=walk(a[0]||{});window.DW_CONTENT=c;
     try{
       if(c.config)window.DW_CONFIG=Object.assign({},window.DW_CONFIG||{},c.config);
       if(Array.isArray(c.projects))window.DW_PROJECTS=c.projects;

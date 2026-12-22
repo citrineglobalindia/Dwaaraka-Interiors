@@ -17,6 +17,7 @@
   '.ld-ms::after{content:"";position:absolute;right:16px;top:50%;width:7px;height:7px;border-right:1.6px solid #2a1f18;border-bottom:1.6px solid #2a1f18;transform:translateY(-70%) rotate(45deg);pointer-events:none}'+
   '.ld-msp{position:absolute;left:-1px;right:-1px;bottom:calc(100% + 6px);z-index:5;background:#fbf4e8;border:1px solid rgba(90,60,25,.3);border-radius:12px;box-shadow:0 -14px 40px rgba(40,25,10,.28);padding:6px;display:grid;max-height:250px;overflow:auto}.ld-msp[hidden]{display:none}'+
   '.ld-msp label{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px;border-radius:8px;font-size:14.5px;font-weight:500;cursor:pointer}.ld-msp label:hover{background:rgba(201,133,26,.14)}.ld-msp input{width:17px;height:17px;accent-color:#a8731c;flex:none}'+
+  '.ld-ok{text-align:center;padding:34px 6px}.ld-ok i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#2e9d62;color:#fff;font-style:normal;font-size:30px}.ld-ok p{margin-bottom:22px}.ld-go:disabled{opacity:.6}'+
   '.ld-go{width:100%;margin-top:6px;border:0;cursor:pointer;font:700 17px Manrope,system-ui,sans-serif;color:#fff;padding:15px;border-radius:999px;background:linear-gradient(180deg,#d9a03a,#a8700f);box-shadow:0 12px 26px rgba(150,95,10,.35)}'+
   '.ld-note{font-size:13px;margin-top:8px;text-align:center}.ld-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,250,242,.9);box-shadow:0 2px 10px rgba(0,0,0,.25);color:#2a1f18;font-size:20px;cursor:pointer;line-height:1}.ld-x:hover{background:#fff}'+
   '@media(max-width:680px){.ld-box{grid-template-columns:1fr;border-radius:20px}.ld-img{min-height:130px}.ld-img b{font-size:24px}.ld-img span{display:none}.ld-f{padding:22px 20px 20px}}@media(prefers-reduced-motion:reduce){.ld,.ld-box{transition:none}}';
@@ -40,11 +41,17 @@
   d.querySelector('form').addEventListener('submit',function(e){e.preventDefault();var C=window.DW_CONFIG||{},f=e.target,note=d.querySelector('.ld-note');
     var need=[].slice.call(f.querySelectorAll('input[name=need]:checked')).map(function(c){return c.value});
     if(!need.length){note.textContent='Please select at least one project type.';return}
-    if(window.DWSaveLead)DWSaveLead({form:'Lead popup',name:f.name.value,phone:'+91 '+f.phone.value,need:need.join(', ')});
-    var msg='Callback request from the website\nName: '+f.name.value+'\nPhone: +91 '+f.phone.value+'\nProject type: '+need.join(', ');
+    var go=f.querySelector('.ld-go'),lead={form:'Lead popup',name:f.name.value,phone:'+91 '+f.phone.value,need:need.join(', ')};
+    function fallback(){    var msg='Callback request from the website\nName: '+f.name.value+'\nPhone: +91 '+f.phone.value+'\nProject type: '+need.join(', ');
     if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp. Press send there to reach us.'}
     else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Callback request from '+f.name.value)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app. Press send there to reach us.'}
-    else note.textContent='Please call us on '+(C.phone||'our studio number')+'.'});
+    else note.textContent='Please call us on '+(C.phone||'our studio number')+'.'}
+    if(!window.DWSaveLead)return fallback();
+    go.disabled=true;note.textContent='Sending…';
+    DWSaveLead(lead).then(function(ok){go.disabled=false;if(!ok)return fallback();
+      f.innerHTML='<div class="ld-ok"><i>✓</i><h2>Thank you, '+E(lead.name)+'</h2><p>We have received your request. Our design team will call you shortly.</p><button type="button" class="ld-go ld-done">Close</button></div>';
+      f.querySelector('.ld-done').addEventListener('click',close)})});
+
   var msb=d.querySelector('.ld-msb'),msp=d.querySelector('.ld-msp');
   function msOpen(o){msp.hidden=!o;msb.setAttribute('aria-expanded',o)}
   msb.addEventListener('click',function(){msOpen(msp.hidden)});
