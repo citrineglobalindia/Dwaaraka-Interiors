@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dwaaraka Interiors | Home interiors, modular kitchens and turnkey design in Bengaluru</title>
+<meta name="description" content="Dwaaraka Interiors designs and builds home interiors in Bengaluru: living rooms, modular kitchens, wardrobes, pooja units and complete turnkey homes, presented in 3D before work begins.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17100b;--amber:#f0a020;--amber2:#c9851a;--cream:#f6efe4;--ink:#2a1f18}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Jost,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px clamp(18px,5vw,90px)}
+.logo{line-height:1}.logo b{display:block;font-weight:600;font-size:clamp(20px,2vw,28px);letter-spacing:.06em}
+.logo span{display:block;color:var(--amber);font-size:.42em;font-size:11px;letter-spacing:.55em;margin-top:5px;text-align:center}
+.links{display:flex;gap:clamp(16px,2.8vw,46px);font-size:16px}
+.links a{padding-bottom:8px;border-bottom:2px solid transparent}.links a.on{color:var(--amber);border-color:var(--amber)}
+.cta{display:inline-block;background:linear-gradient(180deg,#d99a2b,#a9700f);padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;box-shadow:0 6px 24px rgba(240,160,32,.25)}
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(0,0,0,.25);color:inherit;font-size:20px;cursor:pointer}
+@media(max-width:900px){
+  .links{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:rgba(23,16,11,.97);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 18px}
+  .links.open{display:flex}.links a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}.links a:last-child{border:0}
+  .nav .cta{display:none}.burger{display:block}
+}
+</style>
+<nav class="nav">
+  <a class="logo" href="#top"><b>DWAARAKA</b><span>INTERIORS</span></a>
+  <div class="links" id="links"><a class="on" href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#testimonials">Reviews</a><a href="#blog">Blog</a><a href="#contact">Contact Us</a></div>
+  <a class="cta" href="#contact">Get a Free Consultation →</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</nav>
+
+<style>
+#hero{height:760vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#120b07}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.head{position:absolute;inset:17% 0 auto 0;text-align:center;padding:0 16px;will-change:opacity,transform}
+.kicker{display:flex;align-items:center;justify-content:center;gap:22px;font-size:clamp(11px,1.45vw,22px);letter-spacing:.5em;text-indent:.5em}
+.kicker::before,.kicker::after{content:"";width:clamp(24px,8vw,140px);height:1px;background:var(--amber2)}
+.head h1{margin:.1em 0 0;font:italic 500 clamp(40px,7.2vw,118px)/1.02 "Playfair Display",Georgia,serif;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.head h1 em{color:var(--amber);font-style:italic}
+.head .cta{display:none;margin-top:20px}
+.svc{position:absolute;inset:auto 0 4.5% 0;display:flex;justify-content:center;will-change:opacity}
+.svc div{padding:4px clamp(12px,2.6vw,44px);font-size:clamp(12px,1.2vw,19px);border-left:1px solid rgba(255,255,255,.22);text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.svc div:first-child{border:0}
+.svc svg{display:block;width:clamp(26px,2.6vw,42px);height:auto;margin:0 auto 8px;stroke:var(--amber);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;opacity:0;pointer-events:none}
+.inside small{color:var(--amber);letter-spacing:.4em;font-size:12px}
+.inside h2{font:italic 500 clamp(36px,6vw,88px)/1.05 "Playfair Display",Georgia,serif;margin:.2em 0 .25em}
+.inside p{max-width:520px;margin:0;opacity:.8;font-size:clamp(15px,1.4vw,19px)}
+.hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;opacity:.55}
+.drag{position:absolute;right:16px;bottom:10px;font-size:10px;letter-spacing:.25em;opacity:.6;transition:opacity .6s;pointer-events:none}
+.load{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--amber);transition:width .2s,opacity .6s}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .head{inset:92px 0 auto 0}.head h1{font-size:clamp(40px,13vw,84px)}.head .cta{display:inline-block}
+  .kicker{letter-spacing:.32em;text-indent:.32em;gap:12px;white-space:nowrap;font-size:clamp(10px,2.9vw,16px)}.kicker::before,.kicker::after{width:clamp(14px,6vw,60px)}
+  .drag{right:auto;left:50%;transform:translateX(-50%);bottom:26px;white-space:nowrap}.hint{bottom:6px}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:12px 6px;padding:0 12px;inset:auto 0 5% 0}
+  .svc div{border:0;font-size:clamp(13px,2.2vw,18px)}.svc div:last-child{grid-column:1/-1}.svc svg{width:28px;margin-bottom:5px}
+}
+</style>
+<section id="hero"><a id="top"></a>
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="head" id="head">
+      <div class="kicker">INTERIORS THAT REFLECT</div>
+      <h1>Your <em>Lifestyle</em></h1>
+      <a class="cta" href="#contact">Get a Free Consultation →</a>
+    </div>
+    <div class="svc" id="svc">
+      <div><svg viewBox="0 0 48 36"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg>Home Interiors</div>
+      <div><svg viewBox="0 0 48 36"><path d="M18 4h12l6 12H12z"/><path d="M6 22h36v10H6z"/><path d="M12 27h8M28 27h8M24 16v6"/></svg>Modular Kitchens</div>
+      <div><svg viewBox="0 0 48 36"><rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/></svg>Wardrobes</div>
+      <div><svg viewBox="0 0 48 36"><rect x="10" y="3" width="28" height="30"/><path d="M24 3v12M10 15h9M29 15h9M24 22v11M10 24h6"/></svg>Space Planning</div>
+      <div><svg viewBox="0 0 48 36"><path d="M6 17 24 4l18 13"/><path d="M11 14v19h26V14"/><path d="M20 33V22h8v11"/></svg>Turnkey Solutions</div>
+    </div>
+    <div class="inside" id="inside"><small>INSIDE DWAARAKA</small><h2>Step inside</h2><p>Homes designed around how you live, from the first drawing to handover.</p></div>
+    <div class="hint" id="hint">SCROLL ↓</div>
+    <div class="drag" id="drag">⟷ DRAG TO LOOK AROUND</div>
+    <div class="load" id="load"></div>
+  </div>
+</section>
+
+
+<section class="sec dark" id="about"><div class="wrap">
+  <div class="about">
+    <div class="reveal">
+      <div class="eyebrow">About us</div>
+      <h2>Interiors you can <em>see</em> before they are built</h2>
+      <p class="lead">Dwaaraka Interiors is a Bengaluru studio that designs and builds complete home interiors. Every project starts with a 3D design presentation of each room, so you approve the layout, materials and lighting before any work begins on site.</p>
+    </div>
+    <div class="about-img reveal"><img loading="lazy" src="assets/projects/p4/01.webp" alt="Living room designed by Dwaaraka Interiors"></div>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><b>Consultation</b><span>We visit, measure and understand how your family uses each room.</span></div>
+    <div class="step reveal"><b>3D design</b><span>You receive room-by-room 3D views and refine them with us.</span></div>
+    <div class="step reveal"><b>Execution</b><span>Our team builds and installs to the approved design.</span></div>
+    <div class="step reveal"><b>Handover</b><span>A finished, cleaned home, ready to move into.</span></div>
+  </div>
+</div></section>
+
+<section class="sec light" id="services"><div class="wrap">
+  <div class="eyebrow reveal">Services</div>
+  <h2 class="reveal">What we <em>do</em></h2>
+  <p class="lead reveal">One team for design and execution, across every room of the home.</p>
+  <div class="svc-grid">
+    <div class="svc-card reveal"><svg viewBox="0 0 48 36"><path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/></svg><b>Home Interiors</b><p>Living rooms, bedrooms, foyers and pooja units designed as one connected home.</p></div>
+    <div class="svc-card reveal"><svg viewBox="0 0 48 36"><path d="M18 4h12l6 12H12z"/><path d="M6 22h36v10H6z"/><path d="M12 27h8M28 27h8M24 16v6"/></svg><b>Modular Kitchens</b><p>Kitchens, utility and crockery units planned around how you cook and store.</p></div>
+    <div class="svc-card reveal"><svg viewBox="0 0 48 36"><rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/></svg><b>Wardrobes</b><p>Fitted and walk-in wardrobes with dressing units, built to the room.</p></div>
+    <div class="svc-card reveal"><svg viewBox="0 0 48 36"><rect x="10" y="3" width="28" height="30"/><path d="M24 3v12M10 15h9M29 15h9M24 22v11M10 24h6"/></svg><b>Space Planning</b><p>Layouts, false ceilings and lighting that make each room work harder.</p></div>
+    <div class="svc-card reveal"><svg viewBox="0 0 48 36"><path d="M6 17 24 4l18 13"/><path d="M11 14v19h26V14"/><path d="M20 33V22h8v11"/></svg><b>Turnkey Solutions</b><p>From first drawing to handover, including terraces, staircases and lobbies.</p></div>
+  </div>
+</div></section>
+
+<section class="sec mid" id="projects"><div class="wrap">
+  <div class="eyebrow reveal">Projects</div>
+  <h2 class="reveal">Homes we have <em>designed</em></h2>
+  <p class="lead reveal">3D design views from recent Bengaluru homes. Open a project to see it room by room.</p>
+  <div class="proj-grid" id="proj-grid"></div>
+</div></section>
+
+<section class="sec dark" id="testimonials"><div class="wrap">
+  <div class="eyebrow reveal">Reviews</div>
+  <h2 class="reveal">What our <em>clients</em> say</h2>
+  <div id="quotes-wrap"><div class="quotes" id="quotes"></div></div>
+  <div class="greview reveal" id="greview"><p>Read what homeowners say about working with us, and add your own review.</p><a class="cta" id="greview-link" href="#" target="_blank" rel="noopener">See our Google reviews →</a></div>
+</div></section>
+
+<section class="sec light" id="blog"><div class="wrap">
+  <div class="eyebrow reveal">Blog</div>
+  <h2 class="reveal">Ideas for your <em>home</em></h2>
+  <div class="blog-grid">
+    <a class="post reveal" href="blog/planning-a-modular-kitchen.html"><img loading="lazy" src="assets/projects/p2/04_t.webp" alt="Modular kitchen with cream shutters"><div><small>Kitchens</small><b>Planning a modular kitchen that works</b><p>The work triangle, storage zones and the decisions worth making before the carpenter arrives.</p></div></a>
+    <a class="post reveal" href="blog/designing-a-pooja-room.html"><img loading="lazy" src="assets/projects/p6/03_t.webp" alt="Pooja unit beside a dining area"><div><small>Pooja rooms</small><b>Designing a pooja space for a modern home</b><p>Placement, lighting, storage and materials for a calm corner, whether it is a room or a niche.</p></div></a>
+    <a class="post reveal" href="blog/false-ceiling-and-lighting.html"><img loading="lazy" src="assets/projects/p5/01_t.webp" alt="Living room with layered lighting"><div><small>Lighting</small><b>False ceilings and layered lighting</b><p>How cove, spot and accent lights work together, and where a false ceiling is worth having.</p></div></a>
+  </div>
+</div></section>
+
+<section class="sec mid" id="contact"><div class="wrap contact">
+  <div class="cinfo reveal">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's design your <em>home</em></h2>
+    <p class="lead">Tell us about your space and we will get back to you to arrange a free consultation.</p>
+    <dl>
+      <div><dt>Phone</dt><dd id="c-phone"></dd></div>
+      <div><dt>Email</dt><dd id="c-email"></dd></div>
+      <div><dt>Studio</dt><dd id="c-addr"></dd></div>
+    </dl>
+  </div>
+  <form class="form reveal" id="enquiry" novalidate>
+    <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+    <label>Phone<input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel"></label>
+    <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+    <label>Looking for<select id="f-need" name="need"><option>Full home interiors</option><option>Modular kitchen</option><option>Wardrobes</option><option>Space planning</option><option>Turnkey project</option></select></label>
+    <label class="full">Property location<input id="f-location" name="location" placeholder="Area in Bengaluru"></label>
+    <label class="full">Message<textarea id="f-message" name="message" rows="4" placeholder="Size of the home, timeline, anything we should know"></textarea></label>
+    <button class="cta full" type="submit">Get a Free Consultation →</button>
+    <div class="note full" id="form-note" role="status"></div>
+  </form>
+</div></section>
+
+<footer class="foot"><span>© <span id="yr"></span> Dwaaraka Interiors, Bengaluru</span><nav><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project gallery">
+  <div class="lb-top"><div><b id="lb-title"></b><small id="lb-cap"></small></div><button class="lb-btn" id="lb-close" aria-label="Close gallery">✕</button></div>
+  <div class="lb-main"><button class="lb-btn" id="lb-prev" aria-label="Previous image">‹</button><div class="lb-fig"><img id="lb-img" alt=""></div><button class="lb-btn" id="lb-next" aria-label="Next image">›</button></div>
+  <div class="lb-strip" id="lb-strip"></div>
+</div>
+
+<script>
+// Scroll-scrubbed Blender sequence (camera "DK_ScrollCam", frames 400-579) over the supplied room photo:
+// wide view -> up to the D -> along the letters at walking height -> into the ring of the R.
+// The foreground plant is its own layer: it sways in the breeze and slides out of frame as the camera moves in.
+const F0=400,N=180,IW=1920,IH=960;
+const SRC=i=>`assets/hero/frames/s_${String(F0+i).padStart(4,'0')}.webp`;
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),hero=$('hero'),stage=cv.parentElement;
+let loaded=0,target=0,cur=0,dirty=true;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const one=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src});
+const plants=[{"src": "assets/hero/plant_0.webp", "x": 0, "y": 261, "w": 251, "h": 432, "amp": 17, "speed": 1.7, "phase": 0.0}, {"src": "assets/hero/plant_1.webp", "x": 0, "y": 762, "w": 301, "h": 198, "amp": 11, "speed": 1.3, "phase": 2.1}];   // [{src,x,y,w,h,amp,speed,phase}] in sequence pixels
+plants.forEach(p=>one(p.src).then(im=>{p.img=im;dirty=true}));
+// Every frame is decoded once into a bitmap of the same size and kept, so scrubbing never waits on decoding and
+// never mixes sharp and soft copies or two different frames (that mixing is what made the letters appear to vibrate).
+const blobs=new Array(N),fr=new Array(N);
+const small=innerWidth<800,TW=small?960:1440,TH=TW/2;
+const bmp=(blob,w,h)=>createImageBitmap(blob,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'}).catch(()=>createImageBitmap(blob));
+async function fetchFrame(i){try{const r=await fetch(SRC(i));blobs[i]=await r.blob();fr[i]=await bmp(blobs[i],TW,TH)}catch(e){}
+  loaded++;$('load').style.width=(loaded/N*100)+'%';if(loaded>=N)$('load').style.opacity=0;dirty=true}
+(async()=>{await fetchFrame(0);let k=1;const next=async()=>{while(k<N){await fetchFrame(k++)}};await Promise.all([next(),next(),next(),next()])})();
+// when the camera comes to rest, the frame it rests on is swapped for a full-resolution copy
+let sharp=null,sharpI=-1,sharpA=0,sharpBusy=false;
+function wantSharp(i){if(sharpI===i||sharpBusy||!blobs[i])return;sharpBusy=true;createImageBitmap(blobs[i]).then(x=>{if(sharp)sharp.close();sharp=x;sharpI=i;sharpA=0;sharpBusy=false;dirty=true}).catch(()=>{sharpBusy=false})}
+function measure(){const st=stage.getBoundingClientRect().top,tr=$('head').style.transform;$('head').style.transform='none';headBottom=$('head').getBoundingClientRect().bottom-st;svcTop=$('svc').getBoundingClientRect().top-st;$('head').style.transform=tr}
+function size(){const d=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(stage.clientWidth*d);cv.height=Math.round(stage.clientHeight*d);measure();dirty=true}
+function nearest(f){if(fr[f])return fr[f];for(let d=1;d<N;d++){if(fr[f-d])return fr[f-d]}return null}   // while loading: the last frame already decoded, never a later one
+const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),ss=t=>t*t*(3-2*t);
+let panX=0,panY=0,panVX=0,zoom=1,zoomT=1,dragging=false,headBottom=0,svcTop=0;
+function rect(p){ // opening view shows the whole width of the photo (window on the left included); it grows to fill the screen as the camera moves in.
+  const cw=cv.width,ch=cv.height,cover=Math.max(cw/IW,ch/IH),tall=cw<ch,d=cw/stage.clientWidth;
+  const fit=Math.min(cover,tall?cw/(IW*.86):cw/IW),k=ss(cl(p,.03,.30)),s=(fit+(cover-fit)*k)*zoom,w=IW*s,h=IH*s;
+  const x0=tall?0:(cw-w)/2,x1=(cw-w)/2;                 // phones: whole word in view, picture directly under the headline
+  const y0=tall?Math.min((ch-h)/2,headBottom*d+Math.max(14*d,(svcTop*d-headBottom*d-h)/2)):(ch-h)*(fit<cover?.55:.5),y1=(ch-h)/2;   // centred between the button and the services
+  let x=x0+(x1-x0)*k+panX,y=y0+(y1-y0)*k+panY;
+  // dragging pans the picture; it can never be pulled past its own edges
+  if(w>cw){const nx=Math.min(0,Math.max(cw-w,x));panX+=nx-x;x=nx}else{panX=0;x=x0+(x1-x0)*k}
+  if(h>ch){const ny=Math.min(0,Math.max(ch-h,y));panY+=ny-y;y=ny}else{panY=0;y=y0+(y1-y0)*k}
+  return[x,y,w,h]}
+function drawPlants(p,t,x,y,w,h){const s=w/IW,k=cl(p,.004,.10);if(k>=1)return;
+  ctx.save();ctx.globalAlpha=1-k*k;
+  ctx.translate(x,y+h);ctx.scale(1+2.2*k,1+2.2*k);ctx.translate(-k*.22*w,-h+k*.10*h);   // foreground parallax: slides out to the lower left
+  for(const q of plants){if(!q.img)continue;const B=3;
+    for(let yy=0;yy<q.h;yy+=B){const u=1-yy/q.h;                // 0 at the base of the clump, 1 at the top
+      const dx=reduce?0:q.amp*Math.pow(u,1.3)*(Math.sin(t*q.speed+q.phase-u*1.7)+.4*Math.sin(t*q.speed*2.7+q.phase*2-u*4)+.22*Math.sin(t*q.speed*5.3-u*9));
+      ctx.drawImage(q.img,0,yy,q.w,Math.min(B,q.h-yy),(q.x+dx)*s,(q.y+yy)*s,q.w*s,Math.min(B,q.h-yy)*s+.6)}}
+  ctx.restore()}
+function draw(p,t){const f=Math.min(N-1,Math.round(p*(N-1))),im=nearest(f);const[x,y,w,h]=rect(p);
+  ctx.fillStyle='#120b07';ctx.fillRect(0,0,cv.width,cv.height);
+  if(im)ctx.drawImage(im,x,y,w,h);                             // one whole frame at a time: no cross-fading between camera positions
+  const rest=Math.abs(vel)<.004&&Math.abs(target-cur)<.0008;
+  if(rest){wantSharp(f);if(sharp&&sharpI===f){sharpA=Math.min(1,sharpA+.12);ctx.globalAlpha=sharpA;ctx.drawImage(sharp,x,y,w,h);ctx.globalAlpha=1;if(sharpA<1)dirty=true}}
+  drawPlants(p,t,x,y,w,h);
+  if(y>1){const g=ctx.createLinearGradient(0,y,0,y+h*.2);g.addColorStop(0,'#120b07');g.addColorStop(1,'rgba(18,11,7,0)');ctx.fillStyle=g;ctx.fillRect(0,y-1,cv.width,h*.2+1);
+          const g2=ctx.createLinearGradient(0,y+h,0,y+h*.8);g2.addColorStop(0,'#120b07');g2.addColorStop(1,'rgba(18,11,7,0)');ctx.fillStyle=g2;ctx.fillRect(0,y+h*.8,cv.width,h*.2+1)}}
+function readScroll(){const r=hero.getBoundingClientRect(),len=r.height-innerHeight;target=len>0?Math.min(1,Math.max(0,-r.top/len)):0}
+let vel=0,lastMs=0;
+function tick(ms){
+  const dt=Math.min(.05,((ms||0)-lastMs)/1000)||.016;lastMs=ms||0;
+  // camera follows the scroll like a weighted dolly (critically damped spring): eases in, eases out, never overshoots
+  const W0=reduce?40:6.5,acc=W0*W0*(target-cur)-2*W0*vel;vel+=acc*dt;cur+=vel*dt;
+  if(!dragging&&Math.abs(panVX)>.2){panX+=panVX;panVX*=.92;dirty=true}                 // drag inertia
+  if(Math.abs(zoomT-zoom)>.0005){zoom+=(zoomT-zoom)*.12;dirty=true}
+  const moving=Math.abs(target-cur)>.00005||Math.abs(vel)>.0002,live=cur<.10&&!reduce&&scrollY<hero.offsetHeight;
+  if(moving||dirty||live){if(!moving){cur=target;vel=0}
+
+    draw(cur,(ms||0)/1000);dirty=false;
+    const o=1-cl(cur,.02,.10);$('head').style.opacity=o;$('head').style.transform=`translateY(${-cur*160}px)`;$('svc').style.opacity=o;$('hint').style.opacity=.55*o;
+    $('inside').style.opacity=cl(cur,.93,.99)}
+  requestAnimationFrame(tick)}
+const b=$('burger'),l=$('links');
+b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});l.addEventListener('click',()=>l.classList.remove('open'));
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',()=>{size();readScroll()});
+// drag sideways (mouse or finger) to look to the left and right of the scene; double-click / double-tap recentres
+let px0=0,py0=0,lastX=0,horiz=null;const dpr=()=>cv.width/stage.clientWidth;
+cv.style.touchAction='pan-y';cv.style.cursor='grab';
+cv.addEventListener('pointerdown',e=>{dragging=true;horiz=null;px0=lastX=e.clientX;py0=e.clientY;panVX=0;cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;
+  if(horiz===null){const ax=Math.abs(e.clientX-px0),ay=Math.abs(e.clientY-py0);if(ax+ay<6)return;horiz=ax>ay||e.pointerType==='mouse'}
+  if(!horiz)return;zoomT=cv.width>=cv.height?1.16:1.0;                                  // wide screens zoom in a little so there is room to look around
+  panX+=dx*dpr();if(e.pointerType==='mouse')panY+=(e.movementY||0)*dpr();panVX=dx*dpr();lastX=e.clientX;dirty=true;$('drag').style.opacity=0});
+const up=()=>{dragging=false;cv.style.cursor='grab'};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('dblclick',()=>{panX=panY=panVX=0;zoomT=1;dirty=true});
+window.__t=(p,t)=>{target=cur=p;vel=0;draw(p,t)};window.__pan=(x)=>{panX=x*dpr();zoomT=zoom=cv.width>=cv.height?1.16:1;dirty=true};
+size();readScroll();requestAnimationFrame(tick);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();dirty=true});
+</script>
+<script src="js/config.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/site.js"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+</body>
+</html>

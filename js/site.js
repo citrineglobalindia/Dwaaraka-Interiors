@@ -1,0 +1,54 @@
+// Sections below the header: reveal on scroll, project galleries, testimonials, contact form.
+(function(){
+  const C=window.DW_CONFIG||{},P=window.DW_PROJECTS||[],T=window.DW_TESTIMONIALS||[];
+  const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+  const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+  // nav turns solid once the 3D header has scrolled away
+  const nav=$('.nav'),hero=$('#hero');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight*.6);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+  // projects
+  const grid=$('#proj-grid');
+  P.forEach((p,pi)=>{const b=el('button','proj reveal');b.type='button';
+    b.innerHTML=`<img loading="lazy" src="${p.images[0].thumb}" alt="${esc(p.title)}: ${esc(p.images[0].cap)}"><span class="count">${p.images.length} views</span><span class="meta"><span>${esc(p.place)}</span><b>${esc(p.title)}</b></span>`;
+    b.addEventListener('click',()=>openLb(pi,0));grid.appendChild(b);io.observe(b)});
+
+  // lightbox
+  const lb=$('#lb'),lbImg=$('#lb-img'),strip=$('#lb-strip');let cp=0,ci=0,lastFocus=null;
+  function show(i){const p=P[cp];ci=(i+p.images.length)%p.images.length;const im=p.images[ci];
+    lbImg.src=im.src;lbImg.alt=p.title+': '+im.cap;$('#lb-title').textContent=p.title;$('#lb-cap').textContent=im.cap+'  ·  '+(ci+1)+' / '+p.images.length;
+    strip.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('on',k===ci);if(k===ci)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
+  function openLb(pi,i){cp=pi;lastFocus=document.activeElement;strip.innerHTML='';
+    P[pi].images.forEach((im,k)=>{const b=el('button');b.type='button';b.innerHTML=`<img src="${im.thumb}" alt="${esc(im.cap)}">`;b.addEventListener('click',()=>show(k));strip.appendChild(b)});
+    lb.classList.add('open');document.documentElement.style.overflow='hidden';show(i);$('#lb-close').focus()}
+  function closeLb(){lb.classList.remove('open');document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
+  $('#lb-close').addEventListener('click',closeLb);$('#lb-prev').addEventListener('click',()=>show(ci-1));$('#lb-next').addEventListener('click',()=>show(ci+1));
+  addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
+  let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1));tx=null});
+
+  // testimonials and Google reviews: shown only when real content is configured
+  const ts=$('#testimonials');
+  if(T.length){const q=$('#quotes');T.forEach(t=>{q.appendChild(el('figure','quote reveal in',`<p>“${esc(t.quote)}”</p><b>${esc(t.name)}</b><span>${esc(t.detail||'')}</span>`))})}
+  else $('#quotes-wrap').hidden=true;
+  if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl}else $('#greview').hidden=true;
+  if(!T.length&&!C.googleReviewsUrl){ts.hidden=true;document.querySelectorAll('a[href="#testimonials"]').forEach(a=>a.hidden=true)}
+
+  // contact details
+  const set=(id,val,href)=>{const d=$(id);if(!val){d.closest('div').hidden=true;return}d.innerHTML=href?`<a href="${href}">${esc(val)}</a>`:esc(val)};
+  set('#c-phone',C.phone,C.phone?'tel:'+C.phone.replace(/\s/g,''):'');set('#c-email',C.email,C.email?'mailto:'+C.email:'');
+  set('#c-addr',C.address,C.mapsUrl||'');
+  // enquiry form: opens WhatsApp (or email) with the details filled in. Nothing is sent from this page by itself.
+  const f=$('#enquiry'),note=$('#form-note');
+  f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
+    const msg=`Enquiry from the website\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||'-'}\nLooking for: ${d.need}\nLocation: ${d.location||'-'}\n\n${d.message||''}`;
+    if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
+    else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
+    else note.textContent='The enquiry form is not connected yet. Add a WhatsApp number or email in js/config.js.'});
+})();
