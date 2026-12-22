@@ -2,14 +2,14 @@
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,L=null;
   if(window.Lenis&&!reduce){
-    L=new Lenis({duration:1.25,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true,wheelMultiplier:.9,
-      syncTouch:true,syncTouchLerp:.09,touchInertiaMultiplier:26,touchMultiplier:1});
+    L=new Lenis({duration:1.5,easing:function(t){return 1-Math.pow(1-t,4)},smoothWheel:true,wheelMultiplier:.7,
+      syncTouch:true,syncTouchLerp:.09,touchInertiaMultiplier:16,touchMultiplier:.9});
     window.__lenis=L;(function raf(t){L.raf(t);requestAnimationFrame(raf)})(performance.now());
   }
   // in-page links glide to their target
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;
     var t=document.querySelector(id);if(!t)return;e.preventDefault();
-    if(L)L.scrollTo(id==='#top'?0:Math.max(0,t.getBoundingClientRect().top+window.scrollY-80),{duration:1.5});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
+    if(L)L.scrollTo(id==='#top'?0:Math.max(0,t.getBoundingClientRect().top+window.scrollY-80),{duration:1.9});else t.scrollIntoView({behavior:reduce?'auto':'smooth'})});
   window.__anchors=true;
   // Touch: a fast flick jumps to the next (or previous) section; a normal drag scrolls as usual.
   if(L&&('ontouchstart' in window)){
@@ -28,7 +28,7 @@
       else{for(i=list.length-1;i>=0;i--)if(list[i]-80<y-40){target=list[i];break}}
       if(target===null)return;
       var to=Math.max(0,Math.min(L.limit,target<=4?0:target-72));
-      setTimeout(function(){L.scrollTo(to,{duration:1.15,easing:function(k){return 1-Math.pow(1-k,4)},force:true})},0)},{passive:true});
+      setTimeout(function(){L.scrollTo(to,{duration:1.8,easing:function(k){return 1-Math.pow(1-k,4)},force:true})},0)},{passive:true});
   }
   // reveal-on-scroll for pages that do not run site.js (blog, articles, contact)
   if(!document.querySelector('.reveal')&&'IntersectionObserver' in window&&!reduce){
