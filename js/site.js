@@ -73,13 +73,13 @@
   if(!T.length&&!C.googleReviewsUrl){ts.hidden=true;document.querySelectorAll('a[href="#testimonials"]').forEach(a=>a.hidden=true)}
 
   // contact details
-  const set=(id,val,href)=>{const d=$(id);if(!val){d.closest('div').hidden=true;return}d.innerHTML=href?`<a href="${href}">${esc(val)}</a>`:esc(val)};
+  const set=(id,val,href)=>{const d=$(id);if(!val){d.closest('dl>div').hidden=true;return}d.innerHTML=href?`<a href="${href}">${esc(val)}</a>`:esc(val)};
   set('#c-phone',C.phone,C.phone?'tel:'+C.phone.replace(/\s/g,''):'');set('#c-email',C.email,C.email?'mailto:'+C.email:'');
   set('#c-addr',C.address,C.mapsUrl||'');
   // enquiry form: opens WhatsApp (or email) with the details filled in. Nothing is sent from this page by itself.
   const f=$('#enquiry'),note=$('#form-note');
   f.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f).entries());
-    const msg=`Enquiry from the website\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||'-'}\nLooking for: ${d.need}\nLocation: ${d.location||'-'}\n\n${d.message||''}`;
+    const msg=`Enquiry from the website\nName: ${d.name}\nPhone: +91 ${d.phone}\nEmail: ${d.email||'-'}\nProject type: ${d.need}\nLocation: ${d.location||'-'}\nBudget: ${d.budget||'-'}\n\n${d.message||''}`;
     if(C.whatsapp){location.href='https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(msg);note.textContent='Opening WhatsApp with your enquiry. Press send there to reach us.'}
     else if(C.email){location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Interior enquiry from '+d.name)+'&body='+encodeURIComponent(msg);note.textContent='Opening your email app with the enquiry. Press send there to reach us.'}
     else note.textContent='The enquiry form is not connected yet. Add a WhatsApp number or email in js/config.js.'});

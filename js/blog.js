@@ -25,9 +25,19 @@
       if(k==='native')return navigator.share({title:title,text:desc,url:url}).catch(()=>{});
       if(k==='mail'){location.href=to.mail;return}
       window.open(to[k],'_blank','noopener,width=720,height=640')}))}
-  // listing: topic filter + search
-  const grid=$('#pgrid'),q=$('#q');
-  if(grid&&q){let cat='';const cards=[...grid.children],none=$('#none');
-    const run=()=>{const s=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!cat||c.dataset.cat===cat)&&(!s||c.dataset.text.includes(s));c.hidden=!ok;if(ok)n++});none.hidden=n>0};
-    $$('.chip').forEach(ch=>ch.addEventListener('click',()=>{$$('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');cat=ch.dataset.cat;run()}));q.addEventListener('input',run)}
+  // blog home: category filter, view all, newsletter
+  const grid=$('#pgrid'),mosaic=$('#mosaic');
+  if(grid&&mosaic){const cards=[...grid.children],none=$('#none'),title=$('#l-title'),vall=$('#vall');let cat=null;
+    const show=c=>{cat=c;$$('.bcat').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));
+      if(c===null){mosaic.hidden=false;grid.hidden=true;none.hidden=true;title.textContent='Latest Articles';vall.textContent='View All Articles →';return}
+      let n=0;cards.forEach(k=>{const ok=!c||k.dataset.cat===c;k.hidden=!ok;if(ok)n++});mosaic.hidden=true;grid.hidden=false;none.hidden=n>0;
+      title.textContent=c?c:'All Articles';vall.textContent='← Latest Articles'};
+    $$('.bcat').forEach(b=>b.addEventListener('click',()=>{show(cat===b.dataset.cat?null:b.dataset.cat);$('#latest').scrollIntoView({behavior:'smooth',block:'start'})}));
+    vall.addEventListener('click',()=>show(cat===null?'':null))}
+  // newsletter: opens the visitor's email app with a subscribe request (no mailing-list service is connected)
+  const news=$('#news');
+  if(news)news.addEventListener('submit',e=>{e.preventDefault();const C=window.DW_CONFIG||{},note=$('#n-note'),em=$('#n-email').value.trim();
+    if(!C.email){note.textContent='Subscriptions are not connected yet.';return}
+    location.href='mailto:'+C.email+'?subject='+encodeURIComponent('Subscribe me to the Dwaaraka blog')+'&body='+encodeURIComponent('Please add '+em+' to your blog updates.');
+    note.textContent='Opening your email app. Press send there to subscribe.'});
 })();

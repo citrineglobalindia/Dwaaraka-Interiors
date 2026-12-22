@@ -8,7 +8,7 @@ import json, re, os, html
 from PIL import Image
 SITE_URL = "https://dwaaraka-interiors-citrineglobals-projects.vercel.app"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATE, DATE_H = "2026-12-22", "December 2026"
+DATE, DATE_H, DATE_S = "2026-12-22", "December 2026", "Dec 22, 2026"
 posts = json.load(open(os.path.join(ROOT, "tools/posts.json")))
 e = html.escape
 slugify = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
@@ -46,11 +46,11 @@ HEAD = lambda title, desc, url, img, extra="": f'''<!DOCTYPE html>
 {extra}<link rel="stylesheet" href="../css/fonts.css"><link rel="stylesheet" href="../css/blog.css"></head>
 <body><div class="prog" id="prog"></div>
 <header class="bnav"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a>
-<nav><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="index.html" class="on">Blog</a></nav>
+<nav><a href="../index.html">Home</a><a href="../index.html#about">About Us</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#testimonials">Reviews</a><a href="index.html" class="on">Blog</a><a href="../index.html#contact">Contact Us</a></nav>
 <a class="cta" href="../index.html#contact">Free Consultation →</a></header>
 '''
 FOOT = '''<footer class="bfoot"><a class="logo" href="../index.html"><b>DWAARAKA</b><span>INTERIORS</span></a><p>Interiors that reflect your lifestyle. Bengaluru.</p><a href="../index.html#contact">Get in touch →</a><span class="credit">Designed and developed by <a href="https://stepstones.in" target="_blank" rel="noopener">Stepstones</a></span></footer>
-<script src="../js/blog.js"></script></body></html>'''
+<script src="../js/config.js"></script><script src="../js/blog.js"></script></body></html>'''
 
 def card(p, pre="", cls="pcard"):
     return (f'<a class="{cls}" href="{pre}{p["slug"]}.html" data-cat="{e(p["cat"])}" data-text="{e((p["title"]+" "+p["desc"]+" "+p["cat"]).lower())}">'
@@ -97,21 +97,40 @@ for i, p in enumerate(posts):
 ''' + FOOT
     open(os.path.join(ROOT, f"blog/{p['slug']}.html"), "w").write(page)
 
-cats = []
-for p in posts:
-    if p["cat"] not in cats: cats.append(p["cat"])
+CAL = '<svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>'
+meta = lambda p: f'<span class="m">{CAL}{DATE_S}<i></i>{p["mins"]} min read</span>'
+CATS = [("Living Room", '<path d="M8 18v-6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v6"/><path d="M4 18a4 4 0 0 1 8 0v6h24v-6a4 4 0 0 1 8 0v10H4z"/><path d="M10 28v4M38 28v4"/>'),
+        ("Kitchen", '<path d="M16 16a6 6 0 0 1 1-11.5 7.5 7.5 0 0 1 14 0A6 6 0 0 1 32 16z"/><path d="M16 16v13h16V16M16 24h16"/>'),
+        ("Bedroom", '<path d="M5 30V10M5 22h38v8M43 30v3M5 30v3"/><path d="M9 22v-5a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v5M22 22v-3a3 3 0 0 1 3-3h13a5 5 0 0 1 5 5v1"/>'),
+        ("Wardrobes", '<rect x="12" y="3" width="24" height="28"/><path d="M24 3v28M21 17v3M27 17v3M14 31v3M34 31v3"/>'),
+        ("Pooja Room", '<path d="M24 3c3 4 3 7 0 9-3-2-3-5 0-9z"/><path d="M14 16h20l3 6H11zM14 22v10M34 22v10M10 32h28M20 32v-6h8v6"/>'),
+        ("Lighting", '<path d="M24 4a10 10 0 0 0-6 18c1.5 1.2 2 2.5 2 4h8c0-1.5.5-2.8 2-4a10 10 0 0 0-6-18z"/><path d="M20 30h8M21.5 33.500h5"/>'),
+        ("Space Planning", '<rect x="9" y="4" width="30" height="28"/><path d="M24 4v28M9 18h30"/>')]
+big = lambda p: (f'<a class="lcard big" href="{p["slug"]}.html"><span class="limg"><img loading="lazy" src="../{p["img"]}.webp" alt="{e(p["alt"])}"><em>{e(p["cat"])}</em></span>'
+                 f'<span class="lbody"><b>{e(p["title"])}</b><span class="pd">{e(p["desc"])}</span>{meta(p)}</span></a>')
+small = lambda p: (f'<a class="lcard" href="{p["slug"]}.html"><span class="limg"><img loading="lazy" src="../{p["img"]}_t.webp" alt="{e(p["alt"])}"><em>{e(p["cat"])}</em></span>'
+                   f'<span class="lbody"><b>{e(p["title"])}</b>{meta(p)}</span></a>')
+gcard = lambda p: (f'<a class="lcard g" href="{p["slug"]}.html" data-cat="{e(p["cat"])}"><span class="limg"><img loading="lazy" src="../{p["img"]}_t.webp" alt="{e(p["alt"])}"><em>{e(p["cat"])}</em></span>'
+                   f'<span class="lbody"><b>{e(p["title"])}</b><span class="pd">{e(p["desc"])}</span>{meta(p)}</span></a>')
 f = posts[0]
-ld = json.dumps({"@context": "https://schema.org", "@type": "Blog", "name": "Dwaaraka Interiors Blog", "url": f"{SITE_URL}/blog/",
+ld = json.dumps({"@context": "https://schema.org", "@type": "Blog", "name": "The Dwaaraka Blog", "url": f"{SITE_URL}/blog/",
                  "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE_URL}/blog/{p['slug']}.html"} for p in posts]})
-idx = HEAD("Interior design ideas and guides", "Practical guides on kitchens, wardrobes, living rooms, lighting and materials from Dwaaraka Interiors, Bengaluru.",
-           f"{SITE_URL}/blog/", f"{SITE_URL}/assets/blog/{f['slug']}.jpg", f'<meta property="og:type" content="website">\n<script type="application/ld+json">{ld}</script>\n') + f'''<main class="bindex">
-<div class="ihead"><small>Blog</small><h1>Ideas for your <em>home</em></h1><p class="standfirst">Practical guides from our design team on planning, materials and lighting.</p></div>
-<a class="feat" href="{f["slug"]}.html"><span class="pimg"><img src="../{f["img"]}.webp" alt="{e(f["alt"])}"></span><span class="pbody"><small>Featured · {e(f["cat"])} · {f["mins"]} min read</small><b>{e(f["title"])}</b><span class="pd">{e(f["desc"])}</span><i>Read article →</i></span></a>
-<div class="tools"><div class="chips" role="group" aria-label="Filter by topic"><button type="button" class="chip on" data-cat="">All</button>{"".join(f'<button type="button" class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)}</div>
-<label class="search"><span class="vh">Search articles</span><input type="search" id="q" placeholder="Search articles"></label></div>
-<div class="pgrid" id="pgrid">{"".join(card(p) for p in posts)}</div><p class="none" id="none" hidden>No articles match that search.</p>
+idx = HEAD("Ideas, guides and inspiration for better homes", "Design tips, space ideas and expert insights from Dwaaraka Interiors, Bengaluru.",
+           f"{SITE_URL}/blog/", f"{SITE_URL}/assets/blog/{f['slug']}.jpg", f'<meta property="og:type" content="website">\n<script type="application/ld+json">{ld}</script>\n') + f"""<main class="bx">
+<section class="bhero"><div class="bh-txt"><small>+ The Dwaaraka Blog</small><h1>Ideas, Guides &amp; Inspiration for <em>Better Homes</em></h1>
+<p>Design tips, space ideas and expert insights to help you plan a home that truly works for you.</p></div>
+<div class="bh-img"><img src="../assets/projects/p2/02.webp" alt="Living room with sectional sofa and wood panelling"></div>
+<a class="bh-feat" href="{f["slug"]}.html"><span class="chipg">Featured Article</span><b>{e(f["title"])}</b><span class="pd">{e(f["desc"])}</span><span class="row">{meta(f)}<u>Read Article →</u></span></a></section>
+<section class="bcats"><h2>Explore by <br>Category</h2><div class="bcat-row" role="group" aria-label="Filter articles by category">{"".join(f'<button type="button" class="bcat" data-cat="{c}"><svg viewBox="0 0 48 36" aria-hidden="true">{i}</svg>{c}</button>' for c, i in CATS)}</div></section>
+<section class="blatest" id="latest"><div class="bl-head"><h2 id="l-title">Latest Articles</h2><button type="button" class="vall" id="vall">View All Articles →</button></div>
+<div class="mosaic" id="mosaic">{big(posts[1])}<div class="m4">{"".join(small(p) for p in posts[2:6])}</div></div>
+<div class="lgrid" id="pgrid" hidden>{"".join(gcard(p) for p in posts)}</div><p class="none" id="none" hidden>No articles in this category yet.</p></section>
+<section class="bbottom"><form class="news" id="news"><img src="../assets/projects/p5/05_t.webp" alt="" loading="lazy"><div><small>Stay Inspired</small><h2>Get Home Design Ideas in Your Inbox</h2><p>Subscribe to our blog for expert tips, trends and practical interior design guides.</p>
+<div class="nrow"><label class="vh" for="n-email">Email address</label><input type="email" id="n-email" required placeholder="Enter your email address" autocomplete="email"><button type="submit">Subscribe →</button></div><p class="nnote" id="n-note" role="status"></p></div></form>
+<aside class="popular"><h2>Popular Reads</h2>{"".join(f'<a href="{p["slug"]}.html"><img loading="lazy" src="../{p["img"]}_t.webp" alt="{e(p["alt"])}"><span><b>{e(p["title"])}</b>{meta(p)}</span></a>' for p in posts[6:9])}</aside></section>
+<p class="tagline">Design <i>•</i> Build <i>•</i> Live Better</p>
 </main>
-''' + FOOT
+""" + FOOT
 open(os.path.join(ROOT, "blog/index.html"), "w").write(idx)
 
 home = open(os.path.join(ROOT, "index.html")).read()
