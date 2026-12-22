@@ -10,7 +10,9 @@ window.DW_CONFIG = {
   googleRating: 4.9,
   googleReviewCount: 61,
   googleAsOf: "22 December 2026",
-  instagram: ""
+  instagram: "https://www.instagram.com/dwaarakainteriors_/",
+  facebook: "https://www.facebook.com/profile.php?id=61550339926012",
+  youtube: "https://www.youtube.com/channel/UC1Doo7NAKjnDZKaJkS7RbQg"
 };
 // Reviews shown as cards. Real ones only, e.g. pasted from the Google listing:
 // { quote: "...", name: "...", rating: 5, detail: "Google review" }

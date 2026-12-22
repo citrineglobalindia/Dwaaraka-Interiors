@@ -6,8 +6,8 @@
 
   // nav turns solid once the 3D header has scrolled away
   const nav=$('.nav'),hero=$('#hero');
-  const onScroll=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight*.6);
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(nav&&hero){const onScroll=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-innerHeight*.6);
+  addEventListener('scroll',onScroll,{passive:true});onScroll()}
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // smooth, weighted page scrolling (mouse wheel and trackpad); touch devices keep their native momentum
@@ -30,9 +30,9 @@
 
   // projects
   const grid=$('#proj-grid');
-  P.forEach((p,pi)=>{const b=el('button','proj reveal');b.type='button';
+  if(grid){P.forEach((p,pi)=>{const b=el('button','proj reveal');b.type='button';
     b.innerHTML=`<img loading="lazy" src="${p.images[0].thumb}" alt="${esc(p.title)}: ${esc(p.images[0].cap)}"><span class="count">${p.images.length} views</span><span class="meta"><span>${esc(p.place)}</span><b>${esc(p.title)}</b></span>`;
-    b.addEventListener('click',()=>openLb(pi,0));grid.appendChild(b);io.observe(b)});stag(grid);
+    b.addEventListener('click',()=>openLb(pi,0));grid.appendChild(b);io.observe(b)});stag(grid)}
 
   // lightbox
   const lb=$('#lb'),lbImg=$('#lb-img'),strip=$('#lb-strip');let cp=0,ci=0,lastFocus=null;
@@ -43,13 +43,14 @@
     P[pi].images.forEach((im,k)=>{const b=el('button');b.type='button';b.innerHTML=`<img src="${im.thumb}" alt="${esc(im.cap)}">`;b.addEventListener('click',()=>show(k));strip.appendChild(b)});
     lb.classList.add('open');document.documentElement.style.overflow='hidden';if(lenis)lenis.stop();show(i);$('#lb-close').focus()}
   function closeLb(){lb.classList.remove('open');document.documentElement.style.overflow='';if(lenis)lenis.start();if(lastFocus)lastFocus.focus()}
-  $('#lb-close').addEventListener('click',closeLb);$('#lb-prev').addEventListener('click',()=>show(ci-1));$('#lb-next').addEventListener('click',()=>show(ci+1));
+  if(lb){$('#lb-close').addEventListener('click',closeLb);$('#lb-prev').addEventListener('click',()=>show(ci-1));$('#lb-next').addEventListener('click',()=>show(ci+1));
   addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
   let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1));tx=null});
+  lb.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1));tx=null})}
 
   // testimonials and Google reviews: shown only when real content is configured
   const ts=$('#testimonials');
+  if(ts){
   if(T.length){const q=$('#quotes');T.forEach(t=>{const st='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.500l6.600-.8z"/></svg>'.repeat(Math.round(t.rating||5));q.appendChild(el('figure','grev',`<div class="grev-h"><span class="av">${esc(t.name.charAt(0))}</span><div><a>${esc(t.name)}</a><small>${esc(t.detail||'Google review')}</small></div></div><span class="st-f st-s" role="img" aria-label="${Math.round(t.rating||5)} out of 5 stars">${st}</span><p>${esc(t.quote)}</p>`))})}
   else $('#quotes-wrap').hidden=true;
   if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl;
@@ -70,6 +71,8 @@
         const mb=f.querySelector('.more-b');if(mb)mb.addEventListener('click',()=>{f.querySelector('p').classList.remove('clamp');mb.remove()});box.appendChild(f)});
       box.hidden=false;$('#gattr').hidden=false;slim()}).catch(()=>{});
   }else $('#greview').hidden=true;
-  if(!T.length&&!C.googleReviewsUrl){ts.hidden=true;document.querySelectorAll('a[href="#testimonials"]').forEach(a=>a.hidden=true)}
+  if(!T.length&&!C.googleReviewsUrl){ts.hidden=true}
+  }
+  if(!T.length&&!C.googleReviewsUrl)document.querySelectorAll('a[href$="testimonials.html"]').forEach(a=>a.hidden=true);
 
 })();

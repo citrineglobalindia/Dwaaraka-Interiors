@@ -200,3 +200,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .band-row{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:center;align-items:center;margin-top:30px}.band-row .ct-btn{width:auto;margin:0;padding:17px 34px;text-decoration:none;display:inline-block}
 .band-link{color:var(--cream);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(240,160,32,.6);padding-bottom:2px}.band-link:hover{color:var(--amber)}
 .ct>.wrap,.svc-sec .wrap{max-width:1440px;padding-left:clamp(18px,6vw,100px);padding-right:clamp(18px,6vw,100px);box-sizing:border-box}
+
+/* footer social links */
+.social{display:flex;gap:10px;align-items:center}.foot .social{width:100%;justify-content:center;margin-top:6px}
+.social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(246,239,228,.3);display:grid;place-items:center;color:var(--cream);opacity:1;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.social a:hover,.social a:focus-visible{background:var(--amber2);border-color:var(--amber2);color:#fff;transform:translateY(-3px)}
+.social svg{width:19px;height:19px;fill:currentColor}
