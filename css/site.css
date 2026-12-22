@@ -148,3 +148,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media(max-width:640px){.scards{grid-template-columns:1fr}.scard{height:240px}.svc-hero>img{width:100%;opacity:.45}.svc-hero::after{background:linear-gradient(180deg,rgba(23,16,11,.55),rgba(23,16,11,.9))}.svc-hero{padding-top:96px}}
 .svc-hero h2{font:italic 500 clamp(44px,5.6vw,84px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.012em;margin:.2em 0 .28em}
 .svc-hero h2 em{font-style:italic}.svc-hero>img{filter:brightness(.82) saturate(1.05)}
+
+/* reviews only: cards first, rating reduced to one line below */
+#quotes.quotes{margin-top:clamp(24px,4vh,44px)}.st-s{position:static;display:inline-block;line-height:0}.st-s svg{width:18px;height:18px;fill:var(--amber)}
+.greview.slim{border:0;background:none;padding:0;margin-top:26px;gap:10px 18px;align-items:center}
+.greview.slim .gscore{flex-direction:row;border:0;padding:0;gap:10px;width:auto}.greview.slim .gscore b{font-size:30px}
+.greview.slim .gtxt{display:none}.greview.slim .cta{background:none;box-shadow:none;padding:0;color:var(--amber);font-weight:600}
+.grev-h a:not([href]){cursor:default}.grev-h a:not([href]):hover{color:var(--cream)}

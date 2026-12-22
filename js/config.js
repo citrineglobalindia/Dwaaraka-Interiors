@@ -12,6 +12,7 @@ window.DW_CONFIG = {
   googleAsOf: "22 December 2026",
   instagram: ""
 };
-// Real client testimonials only: { quote: "...", name: "...", detail: "3BHK, Whitefield" }
+// Reviews shown as cards. Real ones only, e.g. pasted from the Google listing:
+// { quote: "...", name: "...", rating: 5, detail: "Google review" }
 // The Testimonials section stays hidden while this list is empty.
 window.DW_TESTIMONIALS = [];

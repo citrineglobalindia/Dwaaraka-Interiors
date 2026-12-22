@@ -50,7 +50,7 @@
 
   // testimonials and Google reviews: shown only when real content is configured
   const ts=$('#testimonials');
-  if(T.length){const q=$('#quotes');T.forEach(t=>{q.appendChild(el('figure','quote reveal in',`<p>“${esc(t.quote)}”</p><b>${esc(t.name)}</b><span>${esc(t.detail||'')}</span>`))})}
+  if(T.length){const q=$('#quotes');T.forEach(t=>{const st='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.500l6.600-.8z"/></svg>'.repeat(Math.round(t.rating||5));q.appendChild(el('figure','grev',`<div class="grev-h"><span class="av">${esc(t.name.charAt(0))}</span><div><a>${esc(t.name)}</a><small>${esc(t.detail||'Google review')}</small></div></div><span class="st-f st-s" role="img" aria-label="${Math.round(t.rating||5)} out of 5 stars">${st}</span><p>${esc(t.quote)}</p>`))})}
   else $('#quotes-wrap').hidden=true;
   if(C.googleReviewsUrl){$('#greview-link').href=C.googleReviewsUrl;
     const starSvg='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.900 3.300 1.300-6.600L2.500 9.500l6.600-.8z"/></svg>';
@@ -58,6 +58,8 @@
     const summary=(r,n,live)=>{if(!r){$('.gscore').hidden=true;return}$('#g-rating').textContent=Number(r).toFixed(1);$('#g-stars').innerHTML=stars(r);$('#g-stars').setAttribute('aria-label',Number(r).toFixed(1)+' out of 5 stars');
       $('#g-count').textContent=n?n+' Google reviews':'';if(!live&&C.googleAsOf)$('#g-note').textContent+=' Rating as of '+C.googleAsOf+'.'};
     summary(C.googleRating,C.googleReviewCount,false);
+    // once review cards are on the page, the big rating box gives way to one line under them
+    const slim=()=>{const g=$('#greview');g.classList.add('slim');g.classList.add('in');const s=$('#testimonials .wrap');s.appendChild(g)};if(T.length)slim();
     // live reviews through api/reviews.js (needs a Google API key set in Vercel); without it only the rating summary shows
     fetch('/api/reviews').then(r=>r.ok?r.json():null).then(d=>{if(!d||!d.reviews)return;
       $('#g-note').textContent='Reviews from homeowners and businesses we have worked with, on our Google listing.';summary(d.rating,d.count,true);
@@ -66,7 +68,7 @@
       good.forEach(v=>{const long=v.text.length>300;const f=el('figure','grev');
         f.innerHTML=`<div class="grev-h">${v.photo?`<img src="${esc(v.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:`<span class="av">${esc(v.author.charAt(0))}</span>`}<div><a href="${esc(v.authorUrl||d.url||C.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(v.author)}</a><small>${esc(v.when)}</small></div></div><span class="stars" role="img" aria-label="${v.rating} out of 5 stars">${stars(v.rating)}</span><p${long?' class="clamp"':''}>${esc(v.text)}</p>${long?'<button type="button" class="more-b">Read more</button>':''}`;
         const mb=f.querySelector('.more-b');if(mb)mb.addEventListener('click',()=>{f.querySelector('p').classList.remove('clamp');mb.remove()});box.appendChild(f)});
-      box.hidden=false;$('#gattr').hidden=false}).catch(()=>{});
+      box.hidden=false;$('#gattr').hidden=false;slim()}).catch(()=>{});
   }else $('#greview').hidden=true;
   if(!T.length&&!C.googleReviewsUrl){ts.hidden=true;document.querySelectorAll('a[href="#testimonials"]').forEach(a=>a.hidden=true)}
 
